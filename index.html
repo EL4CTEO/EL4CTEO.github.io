@@ -333,13 +333,12 @@ kbd{font:inherit;font-size:12px;padding:0 6px;border:1px solid rgba(140,200,255,
     </div>
   </section>
   <footer class="bot">
-    <div class="meta"><span>◷ <b id="clock">000:00:00</b></span><span>★ <b id="tot">0</b></span><button class="snd" id="snd" type="button" aria-pressed="true">♪ Sound On</button><button class="snd" id="mus" type="button" aria-pressed="true" style="display:none">♫ Music On</button></div>
+    <div class="meta"><span>◷ <b id="clock">000:00:00</b></span><span>★ <b id="tot">0</b></span><button class="snd" id="snd" type="button" aria-pressed="true">♪ Sound On</button></div>
     <div class="help" id="help">CLIs that prove their own work.</div>
     <div class="keys"><span><kbd>↵</kbd>Absorb</span><span><kbd>O</kbd>Open</span><span><kbd>Esc</kbd>Back</span><span><kbd>M</kbd>Sound</span></div>
   </footer>
 </div>
 <div class="ghost" id="ghost"><canvas width="240" height="132"></canvas></div>
-<audio id="ost" src="assets/ost.mp3" loop preload="metadata"></audio>
 <script>
 (function(){
 var R=[{"n":"fast-anything","d":"Don't rewrite it in Rust. Rewrite the 5% that's slow, then prove it behaves the same.","l":"Rust","s":5293,"ic":"bolt","f":"#fff1b8","g":0,"k":"CLI"},{"n":"shrink-anything","d":"Deletes dead code, files, dependencies and assets, and keeps each cut only if your tests still pass.","l":"Rust","s":481,"ic":"scissors","f":"#ffd6de","g":0,"k":"CLI"},{"n":"anything-anything","d":"Describe a tool in one line. Your agent builds it in any stack, and its own examples prove it works.","l":"Rust","s":27,"ic":"wand","f":"#e4dcff","g":0,"k":"CLI"},{"n":"blender-skills","d":"Professional Blender workflows as Agent Skills: modeling, UVs, PBR, baking, rigging, animation, export.","l":"Python","s":3970,"ic":"cube","f":"#ffe2c6","g":1,"k":"Agent Skills"},{"n":"roblox-skills","d":"23 Agent Skills that keep AI-written Roblox code current, secure and correct.","l":"Python","s":169,"ic":"brick","f":"#ffd6d6","g":1,"k":"Agent Skills"},{"n":"godot-skills","d":"Godot 4.7 skills for GDScript and C#: exact API lookup, safe scene editing, compile checks.","l":"Python","s":59,"ic":"pad","f":"#d6ecff","g":1,"k":"Agent Skills"},{"n":"rbx-studio-mcp","d":"MCP server for Roblox Studio. 35 tools, a console panel that runs coding agents, editor-safe script edits.","l":"Luau","s":21,"ic":"plug","f":"#d8f3df","g":2,"k":"MCP Server"},{"n":"roblox-devforum-mcp","d":"Gives your agent the Roblox DevForum and creator docs: known bugs, accepted answers, verified APIs.","l":"Rust","s":13,"ic":"book","f":"#fff1b8","g":2,"k":"MCP Server"},{"n":"roblox-logics-mcp","d":"Brickwise: sourced Roblox game-development logics for your AI assistant.","l":"TypeScript","s":5,"ic":"bulb","f":"#fff6c9","g":2,"k":"MCP Server"},{"n":"discord-mcp","d":"Lets AI agents run a Discord bot: messages, threads, roles, moderation, live events.","l":"Rust","s":5,"ic":"chats","f":"#e4dcff","g":2,"k":"MCP Server"},{"n":"x-mcp","d":"MCP server for X: 10 grouped tools, 69 actions for AI agents.","l":"Rust","s":5,"ic":"mega","f":"#ffd6de","g":2,"k":"MCP Server"},{"n":"opencode-goal","d":"Claude Code-style /goal for OpenCode: set a finish line and the agent works until it's met.","l":"TypeScript","s":9,"ic":"flag","f":"#d8f3df","g":3,"k":"Plugin"},{"n":"needle","d":"Instant file search for Windows. Tiny, fast, no admin, no internet.","l":"Rust","s":2,"ic":"glass","f":"#e1f0fb","g":3,"k":"Windows App"},{"n":"poof","d":"A tiny, safe uninstaller for Windows. Removes apps and their leftovers.","l":"Rust","s":1,"ic":"cloud","f":"#ffffff","g":3,"k":"Windows App"}], CATS=[{"t":"The -anything Tools","h":"CLIs that prove their own work."},{"t":"Agent Skills","h":"Agent Skills for Claude Code, Codex, Cursor, Gemini CLI and Copilot."},{"t":"MCP Servers","h":"MCP servers that plug into any MCP client."},{"t":"Odds & Ends","h":"Plugins and small Windows apps."},{"t":"Records","h":"Contributions and numbers, refreshed daily from GitHub."}];
@@ -510,22 +509,6 @@ var SFX={
  pick:function(){tone({f:1200,f2:1700,d:0.06,v:0.05})}
 };
 
-/* ---------- OST player (assets/ost.mp3) ---------- */
-var MUS={on:true,started:false,playing:false,fade:0},ost=document.getElementById('ost'),VOL=0.45;
-try{MUS.on=localStorage.getItem('el4-music')!=='0'}catch(_){}
-var musBtn=document.getElementById('mus');
-ost.addEventListener('error',function(){musBtn.style.display='none';MUS.playing=false});
-ost.addEventListener('loadedmetadata',function(){musBtn.style.display=''});
-function fadeTo(v,ms,done){cancelAnimationFrame(MUS.fade);var from=ost.volume,t0=performance.now();(function f(n){var k=Math.min(1,Math.max(0,(n-t0)/ms));ost.volume=from+(v-from)*k;if(k<1)MUS.fade=requestAnimationFrame(f);else if(done)done()})(t0)}
-function musStart(){if(!MUS.on||MUS.playing||document.hidden||ost.error)return;MUS.playing=MUS.started=true;ost.volume=0;var p=ost.play();if(p&&p.catch)p.catch(function(){MUS.playing=false});fadeTo(VOL,2500)}
-function musStop(){if(!MUS.playing)return;MUS.playing=false;if(document.hidden){ost.pause();return}fadeTo(0,600,function(){if(!MUS.playing)ost.pause()})}
-function musDuck(){if(!MUS.playing)return;fadeTo(VOL*0.45,120,function(){setTimeout(function(){if(MUS.playing)fadeTo(VOL,1200)},700)})}
-function paintMus(){musBtn.textContent='♫ Music '+(MUS.on?'On':'Off');musBtn.setAttribute('aria-pressed',String(MUS.on))}
-function toggleMus(){if(ost.error)return;MUS.on=!MUS.on;try{localStorage.setItem('el4-music',MUS.on?'1':'0')}catch(_){}paintMus();if(MUS.on)musStart();else musStop()}
-musBtn.addEventListener('click',toggleMus);paintMus();
-window.addEventListener('pointerdown',function(){musStart()},true);window.addEventListener('keydown',function(){musStart()},true);
-document.addEventListener('visibilitychange',function(){if(document.hidden)musStop();else if(MUS.started)musStart()});
-
 var sndBtn=document.getElementById('snd');
 function paintSnd(){sndBtn.textContent='♪ Sound '+(muted?'Off':'On');sndBtn.setAttribute('aria-pressed',String(!muted))}
 function toggleSnd(){muted=!muted;try{localStorage.setItem('el4-mute',muted?'1':'0')}catch(_){}paintSnd();if(!muted){unlock();setTimeout(SFX.confirm,30)}}
@@ -571,7 +554,7 @@ function absorb(i,from){
 }
 function land(i){delete pending[i];absorbed[i]=true;inside.push({i:i,k:slotN++,ph:Math.random()*6});S.qv+=5;SFX.gulp();SFX.skill();if(inside.length<14)SFX.level();
  var li=$('.slot[data-i="'+i+'"]');li.classList.add('ab');$('.st8',li).textContent='Absorbed';$('.ab-b',li).textContent='Absorbed';
- splash();musDuck();stats();flash('Skill Acquired',R[i].n);var lu=$('#lvup');lu.classList.remove('on');void lu.offsetWidth;lu.classList.add('on');
+ splash();stats();flash('Skill Acquired',R[i].n);var lu=$('#lvup');lu.classList.remove('on');void lu.offsetWidth;lu.classList.add('on');
  if(inside.length===14)setTimeout(function(){S.qv+=7;SFX.max();flash('Max Level','All 14 tools absorbed');help('Every tool absorbed. If one saved you time, Sponsor keeps the slime fed.')},2700)}
 function release(){if(!inside.length){SFX.back();return}SFX.release();inside=[];slotN=0;absorbed={};S.qv-=6;$$('.slot').forEach(function(li){li.classList.remove('ab');$('.st8',li).textContent='Not absorbed';$('.ab-b',li).textContent='Absorb'});stats();flash('Released','Skills returned')}
 function absorbSel(){var li=rows()[sel[cat]];if(!li||li.classList.contains('rrow'))return;var i=+li.dataset.i;if(absorbed[i]){SFX.confirm();window.open('https://github.com/EL4CTEO/'+R[i].n,'_blank','noopener');return}absorb(i,$('.thumb',li).getBoundingClientRect())}
@@ -596,7 +579,7 @@ window.addEventListener('pointerup',function(e){if(!down)return;var d=down;down=
  if(inSlime(p.x,p.y,1.7)){ghost.style.display='none';absorb(d.i,{left:e.clientX-60,top:e.clientY-33})}else{ghost.style.display='none';SFX.back()}});
 
 /* keyboard */
-window.addEventListener('keydown',function(e){var k=e.key;if(k==='m'||k==='M'){toggleSnd();return}if(k==='n'||k==='N'){toggleMus();return}
+window.addEventListener('keydown',function(e){var k=e.key;if(k==='m'||k==='M'){toggleSnd();return}
  if(focus==='menu'){
   if(k==='ArrowDown'){setMenu((menuSel+1)%mis.length);e.preventDefault()}
   else if(k==='ArrowUp'){setMenu((menuSel-1+mis.length)%mis.length);e.preventDefault()}
