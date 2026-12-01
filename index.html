@@ -3,379 +3,625 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EL4CTEO — Tool Catalogue</title>
-<meta name="description" content="Open-source tools for people who code with AI agents: the -anything CLIs, Agent Skills for Blender, Godot and Roblox, and MCP servers. All free and MIT.">
-<meta property="og:title" content="EL4CTEO — Tool Catalogue">
-<meta property="og:description" content="Open-source tools for people who code with AI agents. All free and MIT.">
+<title>EL4CTEO · Main Menu</title>
+<meta name="description" content="Open-source MCP servers, Agent Skills and CLIs for people who code with AI agents. Feed them to the slime. All free and MIT.">
+<meta property="og:title" content="EL4CTEO · Main Menu">
+<meta property="og:description" content="Open-source MCP servers, Agent Skills and CLIs. Feed them to the slime. All free and MIT.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://el4cteo.github.io/">
 <meta property="og:image" content="https://avatars.githubusercontent.com/u/215285446?v=4">
-<meta name="theme-color" content="#f1ece1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d9480f'/%3E%3Cpath d='M9 8h14v4H13v2h8v4h-8v2h10v4H9z' fill='%23f1ece1'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#04102a">
+<link rel="icon" href="https://avatars.githubusercontent.com/u/215285446?v=4&amp;s=64">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --paper:#f1ece1; --ink:#17150f; --mute:#6b6557; --line:#17150f; --accent:#d9480f; --dot:rgba(23,21,15,.13);
-  --disp:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Consolas,"Courier New",monospace;
-}
-@media (prefers-color-scheme:dark){
-  :root{--paper:#14130f; --ink:#ece6d8; --mute:#989080; --line:#ece6d8; --accent:#ff6a2b; --dot:rgba(236,230,216,.1);}
-}
+:root{--tx:#e6f0ff;--mu:#8ea8cf;--cy:#4fb4ff;--cy2:#8fd3ff;--ln:rgba(120,185,255,.38);--ln2:rgba(120,185,255,.16)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.5;
-  background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:22px 22px}
-a{color:inherit;text-decoration:none}
-a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
-.sheet{background:var(--paper);border-left:1.5px solid var(--line);border-right:1.5px solid var(--line)}
-
-/* top strip */
-.strip{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;padding:12px clamp(14px,3vw,32px);
-  border-bottom:1.5px solid var(--line);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
-.strip b{color:var(--accent);font-weight:600}
-
-/* hero */
-.hero{padding:clamp(28px,6vw,72px) clamp(14px,3vw,32px) clamp(24px,4vw,48px);border-bottom:1.5px solid var(--line);position:relative}
-h1{font-family:var(--disp);font-stretch:62%;font-weight:900;text-transform:uppercase;margin:0;
-  font-size:clamp(3.6rem,15.5vw,13.5rem);line-height:.8;letter-spacing:-.01em}
-h1 em{font-style:normal;color:var(--accent)}
-.hero-b{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-top:clamp(20px,4vw,44px)}
-.lede{max-width:56ch;font-size:clamp(14px,1.5vw,17px);margin:0}
-.lede strong{font-weight:600;background:var(--ink);color:var(--paper);padding:0 .35em}
-.stamp{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);padding:8px 14px 8px 8px;transform:rotate(-2deg)}
-.stamp img{width:52px;height:52px;display:block;filter:grayscale(1) contrast(1.1);border:1.5px solid var(--line)}
-.stamp span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;line-height:1.35}
-.stamp span b{display:block;font-family:var(--disp);font-stretch:75%;font-weight:800;font-size:20px;letter-spacing:0}
-
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1.5px solid var(--line)}
-.stat{padding:16px clamp(14px,3vw,32px);border-right:1.5px solid var(--line)}
-.stat:last-child{border-right:0}
-.stat b{display:block;font-family:var(--disp);font-stretch:70%;font-weight:800;font-size:clamp(2rem,5vw,3.6rem);line-height:1}
-.stat span{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
-
-/* plates */
-.plates{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1.5px solid var(--line)}
-.plate{display:flex;flex-direction:column;padding:clamp(16px,2.4vw,28px);border-right:1.5px solid var(--line);transition:background .15s,color .15s}
-.plate:last-child{border-right:0}
-.plate:hover{background:var(--ink);color:var(--paper)}
-.plate-t{display:flex;justify-content:space-between;font-size:11px;text-transform:uppercase;letter-spacing:.1em}
-.plate svg{width:100%;height:auto;margin:18px 0 14px;display:block}
-.plate h3{font-family:var(--disp);font-stretch:68%;font-weight:900;text-transform:uppercase;font-size:clamp(1.9rem,3.4vw,2.9rem);line-height:.9;margin:0 0 10px}
-.plate p{margin:0 0 18px;font-size:13px}
-.plate-f{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px dashed currentColor;padding-top:10px;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
-.plate-f b{font-family:var(--disp);font-stretch:75%;font-weight:800;font-size:22px;letter-spacing:0;color:var(--accent)}
-
-/* sections */
-.sec{border-bottom:1.5px solid var(--line)}
-.sec-h{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding:22px clamp(14px,3vw,32px) 12px}
-.sec-n{color:var(--accent);font-weight:600}
-.sec-h h2{font-family:var(--disp);font-stretch:68%;font-weight:900;text-transform:uppercase;font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1;margin:0}
-.sec-note{margin-left:auto;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
-.row{display:grid;grid-template-columns:64px minmax(170px,230px) 1fr 96px 86px 24px;gap:16px;align-items:baseline;
-  padding:13px clamp(14px,3vw,32px);border-top:1px solid var(--line);transition:background .15s,color .15s}
-.row:hover{background:var(--ink);color:var(--paper)}
-.pn{font-size:12px;color:var(--accent);font-weight:600}
-.nm{font-weight:600;font-size:15px;overflow-wrap:anywhere}
-.ds{font-size:13px}
-.lg{font-size:11px;text-transform:uppercase;letter-spacing:.08em}
-.st{text-align:right;white-space:nowrap}
-.go{text-align:right}
-
-/* order form */
-.order{display:grid;grid-template-columns:1.2fr 1fr;border-bottom:1.5px solid var(--line)}
-.order>div{padding:clamp(20px,4vw,44px) clamp(14px,3vw,32px)}
-.order>div:first-child{border-right:1.5px solid var(--line)}
-.order h2{font-family:var(--disp);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(2.4rem,7vw,5.5rem);line-height:.84;margin:0 0 16px}
-.order p{margin:0;max-width:44ch}
-.form{font-size:13px}
-.form dl{margin:0 0 20px}
-.form dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:7px 0;text-transform:uppercase;letter-spacing:.06em}
-.form dd{margin:0;font-weight:600}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{border:1.5px solid var(--line);padding:11px 18px;text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:600;transition:background .15s,color .15s}
-.btn:hover{background:var(--ink);color:var(--paper)}
-.btn.p{background:var(--accent);color:#fff;border-color:var(--accent)}
-.btn.p:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-footer{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;padding:14px clamp(14px,3vw,32px) 28px;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
-
-@media (max-width:900px){
-  .plates{grid-template-columns:1fr}
-  .plate{border-right:0;border-bottom:1.5px solid var(--line)}
-  .plate:last-child{border-bottom:0}
-  .plate svg{max-width:420px}
-  .order{grid-template-columns:1fr}
-  .order>div:first-child{border-right:0;border-bottom:1.5px solid var(--line)}
-  .row{grid-template-columns:60px minmax(0,1fr) auto;grid-template-areas:"pn nm st" ". ds ds" ". lg lg";gap:4px 12px}
-  .pn{grid-area:pn}.nm{grid-area:nm}.ds{grid-area:ds}.lg{grid-area:lg;color:var(--mute)}.st{grid-area:st}.go{display:none}
-  .row:hover .lg{color:inherit}
+body{margin:0;background:#020817;color:var(--tx);font-family:Barlow,"Segoe UI",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+body.dragging{cursor:grabbing;user-select:none}
+a{color:inherit}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--cy2);outline-offset:2px}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(110% 90% at 75% 40%,rgba(30,95,200,.55),transparent 60%),radial-gradient(70% 60% at 0% 100%,rgba(20,60,150,.5),transparent 70%),linear-gradient(180deg,#05122e,#020817 75%)}
+#bgc{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.bg::before{content:"";position:absolute;inset:0;animation:grid 40s linear infinite;background-image:linear-gradient(rgba(110,170,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(110,170,255,.07) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(90% 80% at 60% 45%,#000,transparent);mask-image:radial-gradient(90% 80% at 60% 45%,#000,transparent)}
+.bg::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 140px,rgba(90,160,255,.035) 140px 142px)}
+.frame{position:relative;animation:frameIn .7s cubic-bezier(.2,.7,.2,1) both;margin:14px;height:calc(100vh - 28px);height:calc(100svh - 28px);min-height:600px;display:grid;grid-template-columns:58px minmax(220px,270px) minmax(0,1.3fr) minmax(300px,1fr);grid-template-rows:minmax(0,1fr) auto;border:1px solid var(--ln);box-shadow:0 0 22px rgba(60,150,255,.18),inset 0 0 40px rgba(60,150,255,.07);background:linear-gradient(180deg,rgba(10,30,70,.3),rgba(5,15,40,.15))}
+.frame::before,.frame::after{content:"";position:absolute;width:16px;height:16px;border:2px solid var(--cy2);filter:drop-shadow(0 0 4px var(--cy))}
+.frame::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
+.frame::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+.vtab{border-right:1px solid var(--ln);display:flex;justify-content:center;padding-top:18px;background:linear-gradient(180deg,rgba(40,110,220,.28),transparent 65%)}
+.vtab h1{margin:0;writing-mode:vertical-rl;font-weight:300;font-size:40px;letter-spacing:.06em;color:#d4e7ff;text-shadow:0 0 12px rgba(80,170,255,.6)}
+.menu{padding:18px 0 18px 12px;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--ln2)}
+.mi{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 14px;border:0;border-top:1px solid rgba(120,185,255,.12);font-size:17px;color:#d8e6fb;text-decoration:none;text-align:left;cursor:pointer;position:relative;background:linear-gradient(90deg,rgba(20,50,100,.6),rgba(20,50,100,.12))}
+.mi em{font-style:normal;color:var(--cy2);font-size:14px}
+.mi.sep{margin-top:16px}
+.mi.on{color:#fff;background:linear-gradient(90deg,rgba(60,150,255,.75),rgba(40,120,230,.25) 70%,transparent);text-shadow:0 0 8px rgba(160,220,255,.8);box-shadow:inset 0 1px 0 rgba(170,220,255,.6),inset 0 -1px 0 rgba(170,220,255,.35)}
+.menu{position:relative}
+.mcur{position:absolute;left:1px;top:0;width:8px;height:8px;background:#e2f3ff;transform:rotate(45deg);box-shadow:0 0 10px var(--cy),0 0 2px #fff;transition:top .2s cubic-bezier(.3,.8,.3,1),opacity .2s;pointer-events:none;z-index:2}
+.mcur.dim{opacity:.35}
+.mi{animation:miIn .45s cubic-bezier(.2,.7,.2,1) both}
+.list{display:flex;flex-direction:column;min-height:0;padding:16px 18px 10px}
+.ttl{margin:0 0 12px;padding-bottom:8px;font-weight:400;font-size:24px;text-align:center;color:#d4e9ff;text-shadow:0 0 10px rgba(80,170,255,.5);border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(120,190,255,.75),transparent) 1}
+.slots{flex:1;min-height:0;overflow:auto;padding:2px 4px 2px 0;scrollbar-width:thin;scrollbar-color:rgba(120,185,255,.4) transparent}
+.cat{list-style:none;margin:0;padding:0;display:none;flex-direction:column;gap:6px}
+.cat.on{display:flex}
+.slot{position:relative;display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px 14px 8px 8px;cursor:pointer;background:linear-gradient(90deg,rgba(8,20,45,.88),rgba(8,20,45,.55));border:1px solid rgba(120,185,255,.12);transition:background .12s,border-color .12s}
+.slot .no{position:absolute;left:12px;top:6px;z-index:1;font-size:13px;color:var(--cy2)}
+.thumb{height:66px;border:1px solid rgba(120,185,255,.22);background:radial-gradient(80% 90% at 50% 50%,rgba(60,140,240,.35),rgba(10,30,70,.65))}
+.thumb canvas{display:block;width:100%;height:100%}
+.info{min-width:0}
+.info .top{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--cy)}
+.st8{font-style:italic;white-space:nowrap}
+.info h3{margin:2px 0 1px;font-weight:500;font-size:19px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info p{margin:0;font-size:14px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info p::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;border:1px solid var(--mu);transform:rotate(45deg) translateY(-2px)}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:14px;color:var(--mu);white-space:nowrap}
+.side b{color:#eaf3ff;font-weight:500}
+.acts{display:flex;gap:6px;visibility:hidden}
+.slot.on .acts{visibility:visible}
+ .rrow .rl,.rrow .rv{font-size:14.5px}
+ .rrow .rl{padding-right:12px}.rrow .rv{padding-left:12px}
+.btn{cursor:pointer;font-size:13.5px;padding:3px 10px;border:1px solid rgba(140,200,255,.55);background:rgba(20,60,120,.55);color:#dff0ff;text-decoration:none}
+.btn:hover{background:rgba(70,160,255,.6)}
+.slot:hover{border-color:rgba(120,185,255,.35)}
+.slot.on{background:linear-gradient(90deg,rgba(50,140,250,.55),rgba(30,100,210,.3) 60%,rgba(20,60,140,.25));border-color:rgba(160,215,255,.75);box-shadow:0 0 16px rgba(60,150,255,.25),inset 0 0 12px rgba(120,190,255,.2)}
+.slot.ab .thumb canvas{opacity:.3}
+.slot.on::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 38%,rgba(210,240,255,.16) 50%,transparent 62%);background-size:300% 100%;animation:sheen .9s ease-out both}
+.slot.on .thumb{border-color:rgba(170,220,255,.7);box-shadow:inset 0 0 18px rgba(90,170,255,.45)}
+.slot.on .thumb canvas{filter:brightness(1.3) drop-shadow(0 0 3px #4fb4ff)}
+.slot.ab.on .thumb canvas{opacity:.5}
+.detail{margin-top:12px;padding:12px 16px 14px;border:1px solid rgba(120,185,255,.18);background:linear-gradient(180deg,rgba(15,40,90,.55),rgba(5,15,40,.6));position:relative}
+.detail::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(170,220,255,.8),transparent)}
+.detail .dh{display:flex;justify-content:space-between;font-size:13.5px;color:var(--cy)}
+.detail h4{margin:3px 0 4px;font-weight:500;font-size:22px;color:#fff;text-shadow:0 0 10px rgba(90,170,255,.45)}
+.detail p{margin:0;font-size:15px;line-height:1.35;color:#b9cbe6}
+.detail.sw>*{animation:fadeUp .28s ease-out both}
+.slot.ab .st8{color:#cfeaff;text-shadow:0 0 6px var(--cy)}
+.hero{position:relative;display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--ln2)}
+.stage{position:relative;flex:1;min-height:180px}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vname{position:absolute;right:18px;top:18px;writing-mode:vertical-rl;font-size:36px;font-weight:300;color:#eaf3ff;text-shadow:0 0 10px rgba(80,170,255,.6);pointer-events:none}
+.vname small{font-size:14px;color:var(--cy2);margin-top:10px;letter-spacing:.05em}
+.stats{padding:4px 24px 16px 18px}
+.lv{display:flex;align-items:center;gap:14px}
+.chev{position:relative;width:150px;height:62px;flex:none;background:rgba(150,210,255,.75);clip-path:polygon(20% 0,100% 0,100% 100%,20% 100%,0 50%)}
+.chev::before{content:"";position:absolute;inset:1.5px;background:linear-gradient(90deg,rgba(25,70,150,.95),rgba(8,25,60,.95));clip-path:polygon(20% 0,100% 0,100% 100%,20% 100%,0 50%)}
+.chev small{position:absolute;top:3px;left:40%;font-size:12px;color:var(--cy2)}
+.chev b.pop{animation:pop .55s cubic-bezier(.2,.7,.2,1)}
+.chev b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px 0 0 22px;font-weight:300;font-size:38px;line-height:1;color:#fff;text-shadow:0 0 10px rgba(120,200,255,.7)}
+.exp{font-size:14px;color:var(--mu)}
+.exp i{display:block;font-style:normal;color:var(--cy2);font-size:13px}
+.exp b{font-weight:500;color:#fff;font-size:18px}
+#lvup{margin-left:auto;font-size:14px;font-weight:600;letter-spacing:.12em;color:#cfeaff;text-shadow:0 0 8px var(--cy);opacity:0}
+#lvup.on{animation:lvup 1.8s ease-out}
+@keyframes lvup{0%{opacity:0;transform:translateY(6px)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+.sr{display:flex;align-items:baseline;gap:8px;margin-top:8px;padding:0 0 3px 28px;position:relative}
+.sr::after{content:"";position:absolute;left:10px;right:0;bottom:0;height:1px;background:linear-gradient(90deg,rgba(140,200,255,.7),rgba(140,200,255,.1))}
+.sr label{width:34px;font-size:13px;font-weight:600;color:var(--cy2)}
+.sr b{font-weight:400;font-size:22px;color:#fff;min-width:46px;text-align:right}
+.sr small{font-size:13px;color:var(--mu)}
+.bar{flex:1;height:5px;align-self:center;transform:skewX(-35deg);background:rgba(40,80,150,.6);border:1px solid rgba(140,200,255,.3)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3fa9ff,#bfe6ff);box-shadow:0 0 8px var(--cy);transition:width .5s}
+.bot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:9px 18px;border-top:1px solid var(--ln2);font-size:14px;color:var(--mu);background:linear-gradient(0deg,rgba(0,8,25,.55),transparent)}
+.meta{display:flex;align-items:center;gap:14px;white-space:nowrap}
+.meta b{font-weight:400;color:#dce9fb}
+.snd{cursor:pointer;font-size:13px;padding:1px 8px;border:1px solid rgba(140,200,255,.45);background:rgba(20,60,120,.4);color:#dff0ff}
+.snd:hover{background:rgba(70,160,255,.55)}
+.help{flex:1;text-align:center;color:#dce9fb;min-width:0}
+.keys{display:flex;gap:14px;white-space:nowrap}
+kbd{font:inherit;font-size:12px;padding:0 6px;border:1px solid rgba(140,200,255,.5);border-radius:3px;color:#dff0ff;margin-right:4px}
+.banner{position:absolute;left:50%;top:12%;z-index:5;width:min(440px,94%);padding:10px 20px;text-align:center;pointer-events:none;transform:translateX(-50%) scaleX(.6);opacity:0;background:linear-gradient(90deg,transparent,rgba(30,110,230,.85) 25%,rgba(30,110,230,.85) 75%,transparent);border-top:1px solid;border-bottom:1px solid;border-image:linear-gradient(90deg,transparent,rgba(170,220,255,.9),transparent) 1}
+.banner.on{animation:ban 2.6s ease-out forwards}
+@keyframes ban{0%{opacity:0;transform:translateX(-50%) scaleX(.6)}10%{opacity:1;transform:translateX(-50%) scaleX(1)}80%{opacity:1;transform:translateX(-50%) scaleX(1)}100%{opacity:0;transform:translateX(-50%) scaleX(1)}}
+.banner small{display:block;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#cfeaff}
+.banner b{font-weight:400;font-size:26px;color:#fff;text-shadow:0 0 10px rgba(160,220,255,.8)}
+.ghost{position:fixed;left:0;top:0;z-index:6;width:120px;height:66px;display:none;pointer-events:none;border:1px solid rgba(170,220,255,.8);background:rgba(30,90,190,.5);box-shadow:0 0 18px rgba(80,170,255,.6);transform-origin:50% 50%}
+.ghost canvas{width:100%;height:100%;display:block}
+.mtitle{display:none}
+.rec{gap:14px}
+.heat{padding:12px 14px 10px;border:1px solid rgba(120,185,255,.18);background:linear-gradient(180deg,rgba(15,40,90,.5),rgba(5,15,40,.55))}
+.hcap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mu);margin-bottom:8px}
+.hcap b{font-weight:500;color:#fff;font-size:17px}
+.leg{display:flex;align-items:center;gap:3px;font-size:12px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.leg .l0{background:rgba(70,120,200,.2)}.leg .l1{background:rgba(70,150,255,.4)}.leg .l2{background:rgba(85,170,255,.62)}.leg .l3{background:rgba(120,195,255,.85)}.leg .l4{background:#d6f0ff;box-shadow:0 0 6px #4fb4ff}
+#heat{display:block;width:100%;cursor:crosshair}
+.rlist{list-style:none;margin:0;padding:0}
+.rrow{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:34px;cursor:default;border-top:1px solid rgba(120,185,255,.08);position:relative}
+.rrow .rl{text-align:right;padding-right:18px;color:#b9cbe6;font-size:16px}
+.rrow .rv{padding-left:18px;color:#fff;font-size:16px;border-left:1px solid rgba(140,200,255,.45);box-shadow:-1px 0 6px rgba(80,170,255,.25);align-self:stretch;display:flex;align-items:center}
+.rrow.on{background:linear-gradient(90deg,transparent,rgba(50,140,250,.5) 35%,rgba(50,140,250,.5) 50%,rgba(30,100,210,.2) 80%,transparent)}
+.rrow.on .rl{color:#fff;text-shadow:0 0 8px rgba(160,220,255,.8)}
+.rrow.on .rl::before{content:"";display:inline-block;width:7px;height:7px;margin-right:10px;background:#e2f3ff;transform:rotate(45deg) translateY(-1px);box-shadow:0 0 8px var(--cy)}
+.run{position:absolute;z-index:3;height:1px;width:200px;pointer-events:none;background:linear-gradient(90deg,transparent,#d4efff,transparent);filter:drop-shadow(0 0 4px #4fb4ff)}
+.run.t{top:-1px;animation:runx 9s linear infinite}
+.run.b{bottom:-1px;animation:runx 12s linear infinite reverse}
+.vtab h1{animation:vIn 1s .15s cubic-bezier(.2,.7,.2,1) both}
+.stats>*{animation:fadeUp .5s cubic-bezier(.2,.7,.2,1) both}
+.stats>*:nth-child(1){animation-delay:.45s}.stats>*:nth-child(2){animation-delay:.52s}.stats>*:nth-child(3){animation-delay:.59s}.stats>*:nth-child(4){animation-delay:.66s}
+.help.sw{animation:fadeIn .25s ease-out}
+.ttl.sw{animation:fadeUp .3s ease-out}
+@keyframes grid{to{background-position:28px 28px,28px 28px}}
+@keyframes frameIn{from{opacity:0;transform:scale(.985)}}
+@keyframes miIn{from{opacity:0;transform:translateX(-14px)}}
+@keyframes rowIn{from{opacity:0;transform:translateX(22px)}}
+@keyframes vIn{from{opacity:0;letter-spacing:.35em}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes sheen{from{background-position:120% 0}to{background-position:-20% 0}}
+@keyframes pop{0%{transform:scale(1.45);filter:brightness(2.2)}100%{transform:none;filter:none}}
+@keyframes runx{0%{left:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:calc(100% - 200px);opacity:0}}
+@media (max-width:980px){
+ body{overflow:auto}
+ .frame{display:flex;flex-direction:column;height:auto;min-height:calc(100svh - 20px);margin:10px}
+ .vtab{display:none}
+ .mtitle{display:block;margin:0;padding:12px 16px 4px;font-weight:300;font-size:32px;letter-spacing:.05em;color:#d4e7ff;text-shadow:0 0 12px rgba(80,170,255,.6)}
+ .menu{order:1;flex-direction:row;overflow-x:auto;padding:8px 12px;border-right:0;border-bottom:1px solid var(--ln2);scrollbar-width:none}
+ .mi{flex:none;font-size:15px;padding:7px 12px}
+ .mi.sep{margin-top:0;margin-left:10px}
+ .mcur,.detail{display:none}
+ .hero{order:2;border-left:0;border-bottom:1px solid var(--ln2)}
+ .stage{flex:none;height:210px}
+ .vname{font-size:28px;top:10px;right:12px}
+ .stats{display:grid;grid-template-columns:auto 1fr;gap:0 16px;padding:0 14px 12px}
+ .lv{grid-row:span 3}
+ .chev{width:120px;height:54px}.chev b{font-size:32px}
+ #lvup{display:none}
+ .list{order:3;flex:1;padding:14px 12px}
+ .slots{overflow:visible}
+ .slot{grid-template-columns:96px minmax(0,1fr);gap:10px}
+ .thumb{height:56px}
+ .side{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}
+ .acts{visibility:visible}
+ .bot{order:4;flex-wrap:wrap;justify-content:center}
+ .keys{display:none}
 }
-@media (max-width:640px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .stat:nth-child(2){border-right:0}
-  .stat:nth-child(-n+2){border-bottom:1.5px solid var(--line)}
-  .hero-b{grid-template-columns:1fr}
-  .stamp{justify-self:start}
-  .sec-note{margin-left:0;width:100%}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important}.banner.on,#lvup.on{animation-duration:.01s}.bar i,.slot{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap"><div class="sheet">
-
-  <div class="strip">
-    <span><b>EL4CTEO</b> Tool Works</span>
-    <span>Catalogue No. 01</span>
-    <span>Agent-grade hardware</span>
-    <span>Est. 2025</span>
-  </div>
-
-  <header class="hero">
-    <h1>Tools I<br>wish I <em>had.</em></h1>
-    <div class="hero-b">
-      <p class="lede">Open-source tools for people who code with AI agents. Ex-Roblox dev, now building the CLIs, Agent Skills and MCP servers I kept needing. <strong>All free. All MIT.</strong></p>
-      <a class="stamp" href="https://github.com/EL4CTEO">
-        <img src="https://avatars.githubusercontent.com/u/215285446?v=4&amp;s=104" alt="EL4CTEO avatar" width="52" height="52">
-        <span>Made by<b>EL4CTEO</b>github.com/EL4CTEO</span>
-      </a>
+<div class="bg"></div>
+<canvas id="bgc" aria-hidden="true"></canvas>
+<div class="frame">
+  <i class="run t"></i><i class="run b"></i>
+  <aside class="vtab"><h1>EL4CTEO</h1></aside>
+  <h1 class="mtitle">EL4CTEO</h1>
+  <nav class="menu" aria-label="Categories">
+    <span class="mcur" id="mcur"></span>
+    <button class="mi on" type="button" data-cat="0"><span>The -anything Tools</span><em data-cnt="0">0/3</em></button>
+    <button class="mi" type="button" data-cat="1"><span>Agent Skills</span><em data-cnt="1">0/3</em></button>
+    <button class="mi" type="button" data-cat="2"><span>MCP Servers</span><em data-cnt="2">0/5</em></button>
+    <button class="mi" type="button" data-cat="3"><span>Odds &amp; Ends</span><em data-cnt="3">0/3</em></button>
+    <button class="mi" type="button" data-cat="4"><span>Records</span><em>◆</em></button>
+    <a class="mi sep" data-act="sponsor" href="https://github.com/sponsors/EL4CTEO" target="_blank" rel="noopener"><span>Sponsor</span><em>♥</em></a>
+    <a class="mi" data-act="contact" href="mailto:el4cteoreal@gmail.com"><span>Contact</span><em>✉</em></a>
+    <a class="mi" data-act="github" href="https://github.com/EL4CTEO" target="_blank" rel="noopener"><span>GitHub Profile</span><em>↗</em></a>
+    <button class="mi" type="button" data-act="release"><span>Release All</span><em></em></button>
+  </nav>
+  <main class="list">
+    <h2 class="ttl" id="ttl">The -anything Tools</h2>
+    <div class="slots" id="slots">
+      <ol class="cat on" data-cat="0">
+        <li class="slot" data-i="0">
+          <span class="no">01</span>
+          <div class="thumb"><canvas width="240" height="132"></canvas></div>
+          <div class="info"><div class="top"><span>Rust · CLI</span><span class="st8">Not absorbed</span></div><h3>fast-anything</h3><p>Don't rewrite it in Rust. Rewrite the 5% that's slow, then prove it behaves the same.</p></div>
+          <div class="side"><span class="sv">Stars <b data-s="fast-anything">5,293</b></span><span class="acts"><button class="btn ab-b" type="button">Absorb</button><a class="btn" href="https://github.com/EL4CTEO/fast-anything" target="_blank" rel="noopener">Open ↗</a></span></div>
+        </li>
+        <li class="slot" data-i="1">
+          <span class="no">02</span>
+          <div class="thumb"><canvas width="240" height="132"></canvas></div>
+          <div class="info"><div class="top"><span>Rust · CLI</span><span class="st8">Not absorbed</span></div><h3>shrink-anything</h3><p>Deletes dead code, files, dependencies and assets, and keeps each cut only if your tests still pass.</p></div>
+          <div class="side"><span class="sv">Stars <b data-s="shrink-anything">481</b></span><span class="acts"><button class="btn ab-b" type="button">Absorb</button><a class="btn" href="https://github.com/EL4CTEO/shrink-anything" target="_blank" rel="noopener">Open ↗</a></span></div>
+        </li>
+        <li class="slot" data-i="2">
+          <span class="no">03</span>
+          <div class="thumb"><canvas width="240" height="132"></canvas></div>
+          <div class="info"><div class="top"><span>Rust · CLI</span><span class="st8">Not absorbed</span></div><h3>anything-anything</h3><p>Describe a tool in one line. Your agent builds it in any stack, and its own examples prove it works.</p></div>
+          <div class="side"><span class="sv">Stars <b data-s="anything-anything">27</b></span><span class="acts"><button class="btn ab-b" type="button">Absorb</button><a class="btn" href="https://github.com/EL4CTEO/anything-anything" target="_blank" rel="noopener">Open ↗</a></span></div>
+        </li>
+      </ol>
+      <ol class="cat" data-cat="1">
+        <li class="slot" data-i="3">
+          <span class="no">01</span>
+          <div class="thumb"><canvas width="240" height="132"></canvas></div>
+          <div class="info"><div class="top"><span>Python · Agent Skills</span><span class="st8">Not absorbed</span></div><h3>blender-skills</h3><p>Professional Blender workflows as Agent Skills: modeling, UVs, PBR, baking, rigging, animation, export.</p></div>
+          <div class="side"><span class="sv">Stars <b data-s="blender-skills">3,970</b></span><span class="acts"><button class="btn ab-b" type="button">Absorb</button><a class="btn" href="https://github.com/EL4CTEO/blender-skills" target="_blank" rel="noopener">Open ↗</a></span></div>
+        </li>
+        <li class="slot" data-i="4">
+          <span class="no">02</span>
+          <div class="thumb"><canvas width="240" height="132"></canvas></div>
+          <div class="info"><div class="top"><span>Python · Agent Skills</span><span class="st8">Not absorbed</span></div><h3>roblox-skills</h3><p>23 Agent Skills that keep AI-written Roblox code current, secure and correct.</p></div>
+          <div class="side"><span class="sv">Stars <b data-s="roblox-skills">169</b></span><span class="acts"><button class="btn ab-b" type="button">Absorb</button><a class="btn" href="https://github.com/EL4CTEO/roblox-skills" target="_blank" rel="noopener">Open ↗</a></span></div>
+        </li>
+        <li class="slot" data-i="5">
+          <span class="no">03</span>
+          <div class="thumb"><canvas width="240" height="132"></canvas></div>
+          <div class="info"><div class="top"><span>Python · Agent Skills</span><span class="st8">Not absorbed</span></div><h3>godot-skills</h3><p>Godot 4.7 skills for GDScript and C#: exact API lookup, safe scene editing, compile checks.</p></div>
+          <div class="side"><span class="sv">Stars <b data-s="godot-skills">59</b></span><span class="acts"><button class="btn ab-b" type="button">Absorb</button><a class="btn" href="https://github.com/EL4CTEO/godot-skills" target="_blank" rel="noopener">Open ↗</a></span></div>
+        </li>
+      </ol>
+      <ol class="cat" data-cat="2">
+        <li class="slot" data-i="6">
+          <span class="no">01</span>
+          <div class="thumb"><canvas width="240" height="132"></canvas></div>
+          <div class="info"><div class="top"><span>Luau · MCP Server</span><span class="st8">Not absorbed</span></div><h3>rbx-studio-mcp</h3><p>MCP server for Roblox Studio. 35 tools, a console panel that runs coding agents, editor-safe script edits.</p></div>
+          <div class="side"><span class="sv">Stars <b data-s="rbx-studio-mcp">21</b></span><span class="acts"><button class="btn ab-b" type="button">Absorb</button><a class="btn" href="https://github.com/EL4CTEO/rbx-studio-mcp" target="_blank" rel="noopener">Open ↗</a></span></div>
+        </li>
+        <li class="slot" data-i="7">
+          <span class="no">02</span>
+          <div class="thumb"><canvas width="240" height="132"></canvas></div>
+          <div class="info"><div class="top"><span>Rust · MCP Server</span><span class="st8">Not absorbed</span></div><h3>roblox-devforum-mcp</h3><p>Gives your agent the Roblox DevForum and creator docs: known bugs, accepted answers, verified APIs.</p></div>
+          <div class="side"><span class="sv">Stars <b data-s="roblox-devforum-mcp">13</b></span><span class="acts"><button class="btn ab-b" type="button">Absorb</button><a class="btn" href="https://github.com/EL4CTEO/roblox-devforum-mcp" target="_blank" rel="noopener">Open ↗</a></span></div>
+        </li>
+        <li class="slot" data-i="8">
+          <span class="no">03</span>
+          <div class="thumb"><canvas width="240" height="132"></canvas></div>
+          <div class="info"><div class="top"><span>TypeScript · MCP Server</span><span class="st8">Not absorbed</span></div><h3>roblox-logics-mcp</h3><p>Brickwise: sourced Roblox game-development logics for your AI assistant.</p></div>
+          <div class="side"><span class="sv">Stars <b data-s="roblox-logics-mcp">5</b></span><span class="acts"><button class="btn ab-b" type="button">Absorb</button><a class="btn" href="https://github.com/EL4CTEO/roblox-logics-mcp" target="_blank" rel="noopener">Open ↗</a></span></div>
+        </li>
+        <li class="slot" data-i="9">
+          <span class="no">04</span>
+          <div class="thumb"><canvas width="240" height="132"></canvas></div>
+          <div class="info"><div class="top"><span>Rust · MCP Server</span><span class="st8">Not absorbed</span></div><h3>discord-mcp</h3><p>Lets AI agents run a Discord bot: messages, threads, roles, moderation, live events.</p></div>
+          <div class="side"><span class="sv">Stars <b data-s="discord-mcp">5</b></span><span class="acts"><button class="btn ab-b" type="button">Absorb</button><a class="btn" href="https://github.com/EL4CTEO/discord-mcp" target="_blank" rel="noopener">Open ↗</a></span></div>
+        </li>
+        <li class="slot" data-i="10">
+          <span class="no">05</span>
+          <div class="thumb"><canvas width="240" height="132"></canvas></div>
+          <div class="info"><div class="top"><span>Rust · MCP Server</span><span class="st8">Not absorbed</span></div><h3>x-mcp</h3><p>MCP server for X: 10 grouped tools, 69 actions for AI agents.</p></div>
+          <div class="side"><span class="sv">Stars <b data-s="x-mcp">5</b></span><span class="acts"><button class="btn ab-b" type="button">Absorb</button><a class="btn" href="https://github.com/EL4CTEO/x-mcp" target="_blank" rel="noopener">Open ↗</a></span></div>
+        </li>
+      </ol>
+      <ol class="cat" data-cat="3">
+        <li class="slot" data-i="11">
+          <span class="no">01</span>
+          <div class="thumb"><canvas width="240" height="132"></canvas></div>
+          <div class="info"><div class="top"><span>TypeScript · Plugin</span><span class="st8">Not absorbed</span></div><h3>opencode-goal</h3><p>Claude Code-style /goal for OpenCode: set a finish line and the agent works until it's met.</p></div>
+          <div class="side"><span class="sv">Stars <b data-s="opencode-goal">9</b></span><span class="acts"><button class="btn ab-b" type="button">Absorb</button><a class="btn" href="https://github.com/EL4CTEO/opencode-goal" target="_blank" rel="noopener">Open ↗</a></span></div>
+        </li>
+        <li class="slot" data-i="12">
+          <span class="no">02</span>
+          <div class="thumb"><canvas width="240" height="132"></canvas></div>
+          <div class="info"><div class="top"><span>Rust · Windows App</span><span class="st8">Not absorbed</span></div><h3>needle</h3><p>Instant file search for Windows. Tiny, fast, no admin, no internet.</p></div>
+          <div class="side"><span class="sv">Stars <b data-s="needle">2</b></span><span class="acts"><button class="btn ab-b" type="button">Absorb</button><a class="btn" href="https://github.com/EL4CTEO/needle" target="_blank" rel="noopener">Open ↗</a></span></div>
+        </li>
+        <li class="slot" data-i="13">
+          <span class="no">03</span>
+          <div class="thumb"><canvas width="240" height="132"></canvas></div>
+          <div class="info"><div class="top"><span>Rust · Windows App</span><span class="st8">Not absorbed</span></div><h3>poof</h3><p>A tiny, safe uninstaller for Windows. Removes apps and their leftovers.</p></div>
+          <div class="side"><span class="sv">Stars <b data-s="poof">1</b></span><span class="acts"><button class="btn ab-b" type="button">Absorb</button><a class="btn" href="https://github.com/EL4CTEO/poof" target="_blank" rel="noopener">Open ↗</a></span></div>
+        </li>
+      </ol>
+      <div class="cat rec" data-cat="4">
+        <div class="heat"><div class="hcap"><span><b id="hm-total">638</b> contributions in the last year</span><span class="leg">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</span></div><canvas id="heat" aria-label="Contribution graph"></canvas></div>
+        <ol class="rlist">
+          <li class="rrow" data-h="Everything counted on the GitHub contribution graph over the last 12 months."><span class="rl">Contributions · last year</span><span class="rv" data-k="year.total">638</span></li>
+          <li class="rrow" data-h="Commits in the last 12 months."><span class="rl">Commits</span><span class="rv" data-k="year.commits">585</span></li>
+          <li class="rrow" data-h="Pull requests opened in the last 12 months."><span class="rl">Pull requests</span><span class="rv" data-k="year.prs">24</span></li>
+          <li class="rrow" data-h="Pull request reviews in the last 12 months."><span class="rl">Code reviews</span><span class="rv" data-k="year.reviews">9</span></li>
+          <li class="rrow" data-h="Issues opened in the last 12 months."><span class="rl">Issues opened</span><span class="rv" data-k="year.issues">2</span></li>
+          <li class="rrow" data-h="Repositories created in the last 12 months."><span class="rl">New repositories</span><span class="rv" data-k="year.repos">18</span></li>
+          <li class="rrow" data-h="Consecutive days with at least one contribution."><span class="rl">Current streak</span><span class="rv" data-k="streak.current">3 days</span></li>
+          <li class="rrow" data-h="Longest run of consecutive days with contributions this year."><span class="rl">Longest streak</span><span class="rv" data-k="streak.longest">7 days</span></li>
+          <li class="rrow" data-h="The busiest day on the contribution graph."><span class="rl">Best day</span><span class="rv" data-k="best">47 on Nov 27, 2026</span></li>
+          <li class="rrow" data-h="Stars across all my own public repositories."><span class="rl">Total stars</span><span class="rv" data-k="stars">10,076</span></li>
+          <li class="rrow" data-h="Times my public repositories have been forked."><span class="rl">Forks</span><span class="rv" data-k="forks">836</span></li>
+          <li class="rrow" data-h="People following me on GitHub."><span class="rl">Followers</span><span class="rv" data-k="followers">164</span></li>
+          <li class="rrow" data-h="Public repositories on my profile."><span class="rl">Public repositories</span><span class="rv" data-k="publicRepos">18</span></li>
+          <li class="rrow" data-h="Most used primary languages across my repositories."><span class="rl">Top languages</span><span class="rv" data-k="langs">Rust · Python · TypeScript</span></li>
+          <li class="rrow" data-h="When the account was created."><span class="rl">On GitHub since</span><span class="rv" data-k="created">Jun 2025</span></li>
+        </ol>
+      </div>
     </div>
-  </header>
-
-  <div class="stats">
-    <div class="stat"><b id="t-stars">10,062</b><span>GitHub stars</span></div>
-    <div class="stat"><b id="t-foll">164</b><span>Followers</span></div>
-    <div class="stat"><b>14</b><span>Tools in stock</span></div>
-    <div class="stat"><b>$0</b><span>Price, every item</span></div>
-  </div>
-
-  <div class="plates">
-    <a class="plate" href="https://github.com/EL4CTEO/fast-anything">
-      <div class="plate-t"><span>Plate A</span><span>FA-01</span></div>
-      <svg viewBox="0 0 300 150" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="A bar where only the 5% hot path is highlighted">
-        <rect x="10" y="52" width="280" height="44"/>
-        <rect x="150" y="52" width="16" height="44" fill="var(--accent)" stroke="var(--accent)"/>
-        <path d="M10 112v14M290 112v14M10 119h280" stroke-width="1"/>
-        <path d="M150 40V26M166 40V26M150 33h16" stroke="var(--accent)" stroke-width="1"/>
-        <text x="174" y="37" fill="var(--accent)" stroke="none" font-family="IBM Plex Mono,monospace" font-size="11">5% → Rust</text>
-        <text x="150" y="142" fill="currentColor" stroke="none" font-family="IBM Plex Mono,monospace" font-size="11" text-anchor="middle">your app, untouched</text>
-      </svg>
-      <h3>fast-anything</h3>
-      <p>Don't rewrite it in Rust. Rewrite the 5% that's slow, and prove it behaves the same.</p>
-      <div class="plate-f"><span>Rust · CLI</span><span><b data-stars="fast-anything">5,293</b> ★</span></div>
-    </a>
-    <a class="plate" href="https://github.com/EL4CTEO/blender-skills">
-      <div class="plate-t"><span>Plate B</span><span>SK-BL</span></div>
-      <svg viewBox="0 0 300 150" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="A dimensioned wireframe cube">
-        <path d="M150 20l62 32v54l-62 32-62-32V52z"/>
-        <path d="M88 52l62 32 62-32M150 84v54"/>
-        <path d="M150 20v64M88 106l62-32 62 32" stroke-dasharray="3 4" stroke-width="1"/>
-        <circle cx="150" cy="84" r="4" fill="var(--accent)" stroke="var(--accent)"/>
-        <path d="M232 52h18M232 106h18M241 52v54" stroke-width="1"/>
-        <text x="256" y="83" fill="currentColor" stroke="none" font-family="IBM Plex Mono,monospace" font-size="11">2 m</text>
-        <text x="20" y="34" fill="var(--accent)" stroke="none" font-family="IBM Plex Mono,monospace" font-size="11">bpy</text>
-      </svg>
-      <h3>blender-skills</h3>
-      <p>Professional Blender workflows as Agent Skills: modeling, UVs, PBR, rigging, export and QA.</p>
-      <div class="plate-f"><span>Python · Skills</span><span><b data-stars="blender-skills">3,970</b> ★</span></div>
-    </a>
-    <a class="plate" href="https://github.com/EL4CTEO/shrink-anything">
-      <div class="plate-t"><span>Plate C</span><span>SA-02</span></div>
-      <svg viewBox="0 0 300 150" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="A block with dead parts cut away">
-        <rect x="30" y="34" width="130" height="82"/>
-        <rect x="160" y="34" width="70" height="38" stroke-dasharray="4 4" stroke-width="1"/>
-        <rect x="160" y="72" width="110" height="44" stroke-dasharray="4 4" stroke-width="1"/>
-        <path d="M172 44l46 18M218 44l-46 18M180 82l70 24M250 82l-70 24" stroke="var(--accent)" stroke-width="1"/>
-        <path d="M30 128v10M160 128v10M30 133h130" stroke-width="1"/>
-        <text x="95" y="80" fill="currentColor" stroke="none" font-family="IBM Plex Mono,monospace" font-size="11" text-anchor="middle">tests: pass</text>
-        <text x="236" y="28" fill="var(--accent)" stroke="none" font-family="IBM Plex Mono,monospace" font-size="11" text-anchor="middle">dead code</text>
-      </svg>
-      <h3>shrink-anything</h3>
-      <p>Less code, same tests passing. Every cut is kept only if your own tests still pass.</p>
-      <div class="plate-f"><span>Rust · CLI</span><span><b data-stars="shrink-anything">481</b> ★</span></div>
-    </a>
-  </div>
-
-  <main>
-    <section class="sec">
-      <header class="sec-h"><span class="sec-n">§ 1</span><h2>The -anything line</h2><span class="sec-note">CLIs that prove their own work</span></header>
-      <div class="rows">
-      <a class="row" href="https://github.com/EL4CTEO/fast-anything">
-        <span class="pn">FA-01</span>
-        <span class="nm">fast-anything</span>
-        <span class="ds">Don't rewrite it in Rust. Rewrite the 5% that's slow: profile, port the hot functions with your coding agent, prove they behave the same.</span>
-        <span class="lg">Rust</span>
-        <span class="st"><b data-stars="fast-anything">5,293</b> ★</span>
-        <span class="go" aria-hidden="true">→</span>
-      </a>
-      <a class="row" href="https://github.com/EL4CTEO/shrink-anything">
-        <span class="pn">SA-02</span>
-        <span class="nm">shrink-anything</span>
-        <span class="ds">Deletes dead code, files, dependencies and assets, and keeps each cut only if your own tests still pass.</span>
-        <span class="lg">Rust</span>
-        <span class="st"><b data-stars="shrink-anything">481</b> ★</span>
-        <span class="go" aria-hidden="true">→</span>
-      </a>
-      <a class="row" href="https://github.com/EL4CTEO/anything-anything">
-        <span class="pn">AA-03</span>
-        <span class="nm">anything-anything</span>
-        <span class="ds">Make your own -anything tool: describe it in a line, your agent builds it in any stack, its own examples prove it works.</span>
-        <span class="lg">Rust</span>
-        <span class="st"><b data-stars="anything-anything">27</b> ★</span>
-        <span class="go" aria-hidden="true">→</span>
-      </a>
-      </div>
-    </section>
-    <section class="sec">
-      <header class="sec-h"><span class="sec-n">§ 2</span><h2>Agent Skills</h2><span class="sec-note">Claude Code · Codex · Cursor · Gemini CLI · Copilot</span></header>
-      <div class="rows">
-      <a class="row" href="https://github.com/EL4CTEO/blender-skills">
-        <span class="pn">SK-BL</span>
-        <span class="nm">blender-skills</span>
-        <span class="ds">Professional Blender workflows as Agent Skills: modeling, UVs, PBR, baking, rigging, animation, export and QA.</span>
-        <span class="lg">Python</span>
-        <span class="st"><b data-stars="blender-skills">3,970</b> ★</span>
-        <span class="go" aria-hidden="true">→</span>
-      </a>
-      <a class="row" href="https://github.com/EL4CTEO/roblox-skills">
-        <span class="pn">SK-RB</span>
-        <span class="nm">roblox-skills</span>
-        <span class="ds">23 Agent Skills that keep AI-written Roblox code current, secure and correct.</span>
-        <span class="lg">Python</span>
-        <span class="st"><b data-stars="roblox-skills">169</b> ★</span>
-        <span class="go" aria-hidden="true">→</span>
-      </a>
-      <a class="row" href="https://github.com/EL4CTEO/godot-skills">
-        <span class="pn">SK-GD</span>
-        <span class="nm">godot-skills</span>
-        <span class="ds">Godot 4.7 skills for GDScript and C#/.NET: exact API lookup, safe scene editing, compile checks.</span>
-        <span class="lg">Python</span>
-        <span class="st"><b data-stars="godot-skills">59</b> ★</span>
-        <span class="go" aria-hidden="true">→</span>
-      </a>
-      </div>
-    </section>
-    <section class="sec">
-      <header class="sec-h"><span class="sec-n">§ 3</span><h2>MCP servers</h2><span class="sec-note">Plug into any MCP client</span></header>
-      <div class="rows">
-      <a class="row" href="https://github.com/EL4CTEO/rbx-studio-mcp">
-        <span class="pn">MC-01</span>
-        <span class="nm">rbx-studio-mcp</span>
-        <span class="ds">MCP server for Roblox Studio. 35 tools, a console panel that runs coding agents, editor-safe script edits.</span>
-        <span class="lg">Luau</span>
-        <span class="st"><b data-stars="rbx-studio-mcp">21</b> ★</span>
-        <span class="go" aria-hidden="true">→</span>
-      </a>
-      <a class="row" href="https://github.com/EL4CTEO/roblox-devforum-mcp">
-        <span class="pn">MC-02</span>
-        <span class="nm">roblox-devforum-mcp</span>
-        <span class="ds">Gives your agent the Roblox DevForum and creator docs: known bugs, accepted answers, verified APIs.</span>
-        <span class="lg">Rust</span>
-        <span class="st"><b data-stars="roblox-devforum-mcp">13</b> ★</span>
-        <span class="go" aria-hidden="true">→</span>
-      </a>
-      <a class="row" href="https://github.com/EL4CTEO/roblox-logics-mcp">
-        <span class="pn">MC-03</span>
-        <span class="nm">roblox-logics-mcp</span>
-        <span class="ds">Brickwise: sourced Roblox game-development logics for your AI assistant.</span>
-        <span class="lg">TypeScript</span>
-        <span class="st"><b data-stars="roblox-logics-mcp">5</b> ★</span>
-        <span class="go" aria-hidden="true">→</span>
-      </a>
-      <a class="row" href="https://github.com/EL4CTEO/discord-mcp">
-        <span class="pn">MC-04</span>
-        <span class="nm">discord-mcp</span>
-        <span class="ds">Lets AI agents run a Discord bot: messages, threads, roles, moderation, live events, bulk operations.</span>
-        <span class="lg">Rust</span>
-        <span class="st"><b data-stars="discord-mcp">5</b> ★</span>
-        <span class="go" aria-hidden="true">→</span>
-      </a>
-      <a class="row" href="https://github.com/EL4CTEO/x-mcp">
-        <span class="pn">MC-05</span>
-        <span class="nm">x-mcp</span>
-        <span class="ds">MCP server for X: 10 grouped tools, 69 actions for AI agents.</span>
-        <span class="lg">Rust</span>
-        <span class="st"><b data-stars="x-mcp">5</b> ★</span>
-        <span class="go" aria-hidden="true">→</span>
-      </a>
-      </div>
-    </section>
-    <section class="sec">
-      <header class="sec-h"><span class="sec-n">§ 4</span><h2>Utilities</h2><span class="sec-note">Plugins and Windows apps</span></header>
-      <div class="rows">
-      <a class="row" href="https://github.com/EL4CTEO/opencode-goal">
-        <span class="pn">UT-01</span>
-        <span class="nm">opencode-goal</span>
-        <span class="ds">Claude Code-style /goal for OpenCode v2: set a finish line and the agent works until it's met.</span>
-        <span class="lg">TypeScript</span>
-        <span class="st"><b data-stars="opencode-goal">9</b> ★</span>
-        <span class="go" aria-hidden="true">→</span>
-      </a>
-      <a class="row" href="https://github.com/EL4CTEO/needle">
-        <span class="pn">UT-02</span>
-        <span class="nm">needle</span>
-        <span class="ds">Instant file search for Windows. Tiny, fast, no admin, no internet.</span>
-        <span class="lg">Rust</span>
-        <span class="st"><b data-stars="needle">2</b> ★</span>
-        <span class="go" aria-hidden="true">→</span>
-      </a>
-      <a class="row" href="https://github.com/EL4CTEO/poof">
-        <span class="pn">UT-03</span>
-        <span class="nm">poof</span>
-        <span class="ds">A fast, tiny and safe program uninstaller for Windows. Removes apps and their leftovers.</span>
-        <span class="lg">Rust</span>
-        <span class="st"><b data-stars="poof">1</b> ★</span>
-        <span class="go" aria-hidden="true">→</span>
-      </a>
-      </div>
-    </section>
+    <div class="detail" id="detail"><div class="dh"><span id="d-k"></span><span id="d-s"></span></div><h4 id="d-n"></h4><p id="d-d"></p></div>
   </main>
-
-  <div class="order">
-    <div>
-      <h2>Take what<br>you need.</h2>
-      <p>Nothing here costs anything. If a tool saves you time, sponsoring keeps the workshop open.</p>
+  <section class="hero" aria-label="The slime">
+    <div class="stage" id="stage">
+      <canvas id="c" role="img" aria-label="A slime. Drag a tool onto it, or press Absorb, to feed it."></canvas>
+      <div class="vname">Slime<small>the tool eater</small></div>
+      <div class="banner" id="banner" aria-live="polite"><small></small><b></b></div>
     </div>
-    <div class="form">
-      <dl>
-        <div><dt>Price</dt><dd>$0.00</dd></div>
-        <div><dt>License</dt><dd>MIT</dd></div>
-        <div><dt>Shipping</dt><dd>git clone</dd></div>
-        <div><dt>Returns</dt><dd>Open an issue</dd></div>
-      </dl>
-      <div class="btns">
-        <a class="btn p" href="https://github.com/sponsors/EL4CTEO">Sponsor ♥</a>
-        <a class="btn" href="https://github.com/EL4CTEO">GitHub →</a>
-        <a class="btn" href="https://www.npmjs.com/~el4cteo">npm →</a>
-      </div>
+    <div class="stats">
+      <div class="lv"><div class="chev"><small>Level</small><b id="lv">1</b></div><div class="exp"><i>EXP</i><b id="exp">0</b> / <span id="expmax">0</span></div><span id="lvup">LEVEL UP</span></div>
+      <div class="sr"><label>SKL</label><b id="sk">0</b><small>/14</small><div class="bar"><i id="skb"></i></div></div>
+      <div class="sr"><label>FLW</label><b id="fl">164</b><small>followers</small></div>
+      <div class="sr"><label>CTB</label><b id="rp">638</b><small>contributions this year</small></div>
     </div>
-  </div>
-
-  <footer><span>© <span id="yr">2026</span> EL4CTEO</span><span>Star counts update live from GitHub</span><span>Printed in HTML</span></footer>
-</div></div>
-
+  </section>
+  <footer class="bot">
+    <div class="meta"><span>◷ <b id="clock">000:00:00</b></span><span>★ <b id="tot">0</b></span><button class="snd" id="snd" type="button" aria-pressed="true">♪ Sound On</button><button class="snd" id="mus" type="button" aria-pressed="true" style="display:none">♫ Music On</button></div>
+    <div class="help" id="help">CLIs that prove their own work.</div>
+    <div class="keys"><span><kbd>↵</kbd>Absorb</span><span><kbd>O</kbd>Open</span><span><kbd>Esc</kbd>Back</span><span><kbd>M</kbd>Sound</span></div>
+  </footer>
+</div>
+<div class="ghost" id="ghost"><canvas width="240" height="132"></canvas></div>
+<audio id="ost" src="assets/ost.mp3" loop preload="metadata"></audio>
 <script>
 (function(){
-  var fmt=function(n){return n.toLocaleString('en-US')};
-  document.getElementById('yr').textContent=new Date().getFullYear();
-  fetch('https://api.github.com/users/EL4CTEO/repos?per_page=100').then(function(r){return r.ok?r.json():null}).then(function(repos){
-    if(!Array.isArray(repos))return;
-    var total=0;
-    repos.forEach(function(r){
-      if(r.fork)return;
-      total+=r.stargazers_count;
-      document.querySelectorAll('[data-stars="'+r.name+'"]').forEach(function(el){el.textContent=fmt(r.stargazers_count)});
-    });
-    if(total)document.getElementById('t-stars').textContent=fmt(total);
-  }).catch(function(){});
-  fetch('https://api.github.com/users/EL4CTEO').then(function(r){return r.ok?r.json():null}).then(function(u){
-    if(u&&u.followers)document.getElementById('t-foll').textContent=fmt(u.followers);
-  }).catch(function(){});
+var R=[{"n":"fast-anything","d":"Don't rewrite it in Rust. Rewrite the 5% that's slow, then prove it behaves the same.","l":"Rust","s":5293,"ic":"bolt","f":"#fff1b8","g":0,"k":"CLI"},{"n":"shrink-anything","d":"Deletes dead code, files, dependencies and assets, and keeps each cut only if your tests still pass.","l":"Rust","s":481,"ic":"scissors","f":"#ffd6de","g":0,"k":"CLI"},{"n":"anything-anything","d":"Describe a tool in one line. Your agent builds it in any stack, and its own examples prove it works.","l":"Rust","s":27,"ic":"wand","f":"#e4dcff","g":0,"k":"CLI"},{"n":"blender-skills","d":"Professional Blender workflows as Agent Skills: modeling, UVs, PBR, baking, rigging, animation, export.","l":"Python","s":3970,"ic":"cube","f":"#ffe2c6","g":1,"k":"Agent Skills"},{"n":"roblox-skills","d":"23 Agent Skills that keep AI-written Roblox code current, secure and correct.","l":"Python","s":169,"ic":"brick","f":"#ffd6d6","g":1,"k":"Agent Skills"},{"n":"godot-skills","d":"Godot 4.7 skills for GDScript and C#: exact API lookup, safe scene editing, compile checks.","l":"Python","s":59,"ic":"pad","f":"#d6ecff","g":1,"k":"Agent Skills"},{"n":"rbx-studio-mcp","d":"MCP server for Roblox Studio. 35 tools, a console panel that runs coding agents, editor-safe script edits.","l":"Luau","s":21,"ic":"plug","f":"#d8f3df","g":2,"k":"MCP Server"},{"n":"roblox-devforum-mcp","d":"Gives your agent the Roblox DevForum and creator docs: known bugs, accepted answers, verified APIs.","l":"Rust","s":13,"ic":"book","f":"#fff1b8","g":2,"k":"MCP Server"},{"n":"roblox-logics-mcp","d":"Brickwise: sourced Roblox game-development logics for your AI assistant.","l":"TypeScript","s":5,"ic":"bulb","f":"#fff6c9","g":2,"k":"MCP Server"},{"n":"discord-mcp","d":"Lets AI agents run a Discord bot: messages, threads, roles, moderation, live events.","l":"Rust","s":5,"ic":"chats","f":"#e4dcff","g":2,"k":"MCP Server"},{"n":"x-mcp","d":"MCP server for X: 10 grouped tools, 69 actions for AI agents.","l":"Rust","s":5,"ic":"mega","f":"#ffd6de","g":2,"k":"MCP Server"},{"n":"opencode-goal","d":"Claude Code-style /goal for OpenCode: set a finish line and the agent works until it's met.","l":"TypeScript","s":9,"ic":"flag","f":"#d8f3df","g":3,"k":"Plugin"},{"n":"needle","d":"Instant file search for Windows. Tiny, fast, no admin, no internet.","l":"Rust","s":2,"ic":"glass","f":"#e1f0fb","g":3,"k":"Windows App"},{"n":"poof","d":"A tiny, safe uninstaller for Windows. Removes apps and their leftovers.","l":"Rust","s":1,"ic":"cloud","f":"#ffffff","g":3,"k":"Windows App"}], CATS=[{"t":"The -anything Tools","h":"CLIs that prove their own work."},{"t":"Agent Skills","h":"Agent Skills for Claude Code, Codex, Cursor, Gemini CLI and Copilot."},{"t":"MCP Servers","h":"MCP servers that plug into any MCP client."},{"t":"Odds & Ends","h":"Plugins and small Windows apps."},{"t":"Records","h":"Contributions and numbers, refreshed daily from GitHub."}];
+var D={"updated":"2026-12-01T19:51:35.914Z","created":"2025-06-07T14:31:47Z","followers":164,"following":0,"publicRepos":18,"stars":10076,"forks":836,"prs":25,"issues":2,"year":{"total":638,"commits":585,"prs":24,"issues":2,"reviews":9,"repos":18},"streak":{"current":3,"longest":7},"best":{"date":"2026-11-27","count":47},"langs":[["Rust",8],["Python",3],["TypeScript",2],["Luau",1]],"days":[["2025-11-30",0],["2025-12-01",0],["2025-12-02",0],["2025-12-03",0],["2025-12-04",0],["2025-12-05",0],["2025-12-06",0],["2025-12-07",0],["2025-12-08",0],["2025-12-09",0],["2025-12-10",0],["2025-12-11",0],["2025-12-12",0],["2025-12-13",0],["2025-12-14",0],["2025-12-15",0],["2025-12-16",0],["2025-12-17",0],["2025-12-18",0],["2025-12-19",0],["2025-12-20",0],["2025-12-21",0],["2025-12-22",0],["2025-12-23",0],["2025-12-24",0],["2025-12-25",0],["2025-12-26",0],["2025-12-27",0],["2025-12-28",0],["2025-12-29",0],["2025-12-30",0],["2025-12-31",0],["2026-01-01",0],["2026-01-02",0],["2026-01-03",0],["2026-01-04",0],["2026-01-05",0],["2026-01-06",0],["2026-01-07",0],["2026-01-08",0],["2026-01-09",0],["2026-01-10",0],["2026-01-11",0],["2026-01-12",0],["2026-01-13",0],["2026-01-14",0],["2026-01-15",0],["2026-01-16",0],["2026-01-17",0],["2026-01-18",0],["2026-01-19",0],["2026-01-20",0],["2026-01-21",0],["2026-01-22",0],["2026-01-23",0],["2026-01-24",0],["2026-01-25",0],["2026-01-26",0],["2026-01-27",0],["2026-01-28",0],["2026-01-29",0],["2026-01-30",0],["2026-01-31",0],["2026-02-01",0],["2026-02-02",0],["2026-02-03",0],["2026-02-04",0],["2026-02-05",0],["2026-02-06",0],["2026-02-07",0],["2026-02-08",0],["2026-02-09",0],["2026-02-10",0],["2026-02-11",0],["2026-02-12",0],["2026-02-13",0],["2026-02-14",0],["2026-02-15",0],["2026-02-16",0],["2026-02-17",0],["2026-02-18",0],["2026-02-19",0],["2026-02-20",12],["2026-02-21",4],["2026-02-22",0],["2026-02-23",0],["2026-02-24",0],["2026-02-25",0],["2026-02-26",0],["2026-02-27",0],["2026-02-28",0],["2026-03-01",0],["2026-03-02",0],["2026-03-03",0],["2026-03-04",1],["2026-03-05",0],["2026-03-06",0],["2026-03-07",0],["2026-03-08",0],["2026-03-09",0],["2026-03-10",0],["2026-03-11",0],["2026-03-12",0],["2026-03-13",0],["2026-03-14",0],["2026-03-15",0],["2026-03-16",0],["2026-03-17",0],["2026-03-18",0],["2026-03-19",0],["2026-03-20",0],["2026-03-21",0],["2026-03-22",0],["2026-03-23",0],["2026-03-24",0],["2026-03-25",0],["2026-03-26",1],["2026-03-27",2],["2026-03-28",0],["2026-03-29",0],["2026-03-30",22],["2026-03-31",0],["2026-04-01",0],["2026-04-02",0],["2026-04-03",8],["2026-04-04",11],["2026-04-05",7],["2026-04-06",9],["2026-04-07",13],["2026-04-08",0],["2026-04-09",0],["2026-04-10",0],["2026-04-11",0],["2026-04-12",0],["2026-04-13",0],["2026-04-14",0],["2026-04-15",0],["2026-04-16",0],["2026-04-17",0],["2026-04-18",0],["2026-04-19",0],["2026-04-20",0],["2026-04-21",0],["2026-04-22",0],["2026-04-23",0],["2026-04-24",0],["2026-04-25",0],["2026-04-26",10],["2026-04-27",0],["2026-04-28",0],["2026-04-29",4],["2026-04-30",24],["2026-05-01",0],["2026-05-02",8],["2026-05-03",0],["2026-05-04",0],["2026-05-05",3],["2026-05-06",0],["2026-05-07",0],["2026-05-08",0],["2026-05-09",1],["2026-05-10",0],["2026-05-11",0],["2026-05-12",0],["2026-05-13",0],["2026-05-14",0],["2026-05-15",0],["2026-05-16",0],["2026-05-17",0],["2026-05-18",0],["2026-05-19",0],["2026-05-20",0],["2026-05-21",0],["2026-05-22",0],["2026-05-23",0],["2026-05-24",0],["2026-05-25",0],["2026-05-26",0],["2026-05-27",0],["2026-05-28",0],["2026-05-29",0],["2026-05-30",0],["2026-05-31",0],["2026-06-01",0],["2026-06-02",0],["2026-06-03",0],["2026-06-04",0],["2026-06-05",0],["2026-06-06",0],["2026-06-07",0],["2026-06-08",0],["2026-06-09",0],["2026-06-10",0],["2026-06-11",0],["2026-06-12",0],["2026-06-13",0],["2026-06-14",0],["2026-06-15",0],["2026-06-16",0],["2026-06-17",0],["2026-06-18",0],["2026-06-19",0],["2026-06-20",0],["2026-06-21",0],["2026-06-22",0],["2026-06-23",0],["2026-06-24",0],["2026-06-25",0],["2026-06-26",0],["2026-06-27",0],["2026-06-28",0],["2026-06-29",0],["2026-06-30",0],["2026-07-01",0],["2026-07-02",0],["2026-07-03",0],["2026-07-04",0],["2026-07-05",0],["2026-07-06",0],["2026-07-07",0],["2026-07-08",0],["2026-07-09",0],["2026-07-10",0],["2026-07-11",0],["2026-07-12",0],["2026-07-13",0],["2026-07-14",0],["2026-07-15",0],["2026-07-16",2],["2026-07-17",0],["2026-07-18",1],["2026-07-19",0],["2026-07-20",0],["2026-07-21",0],["2026-07-22",0],["2026-07-23",0],["2026-07-24",0],["2026-07-25",0],["2026-07-26",0],["2026-07-27",0],["2026-07-28",0],["2026-07-29",0],["2026-07-30",0],["2026-07-31",0],["2026-08-01",0],["2026-08-02",0],["2026-08-03",0],["2026-08-04",0],["2026-08-05",0],["2026-08-06",0],["2026-08-07",0],["2026-08-08",0],["2026-08-09",0],["2026-08-10",0],["2026-08-11",0],["2026-08-12",0],["2026-08-13",0],["2026-08-14",0],["2026-08-15",0],["2026-08-16",0],["2026-08-17",0],["2026-08-18",0],["2026-08-19",39],["2026-08-20",21],["2026-08-21",30],["2026-08-22",13],["2026-08-23",0],["2026-08-24",0],["2026-08-25",0],["2026-08-26",0],["2026-08-27",12],["2026-08-28",6],["2026-08-29",10],["2026-08-30",4],["2026-08-31",2],["2026-09-01",0],["2026-09-02",0],["2026-09-03",8],["2026-09-04",5],["2026-09-05",2],["2026-09-06",3],["2026-09-07",3],["2026-09-08",0],["2026-09-09",8],["2026-09-10",0],["2026-09-11",5],["2026-09-12",4],["2026-09-13",2],["2026-09-14",0],["2026-09-15",0],["2026-09-16",1],["2026-09-17",0],["2026-09-18",5],["2026-09-19",3],["2026-09-20",0],["2026-09-21",0],["2026-09-22",5],["2026-09-23",0],["2026-09-24",0],["2026-09-25",0],["2026-09-26",1],["2026-09-27",1],["2026-09-28",15],["2026-09-29",4],["2026-09-30",2],["2026-10-01",0],["2026-10-02",0],["2026-10-03",1],["2026-10-04",0],["2026-10-05",0],["2026-10-06",2],["2026-10-07",0],["2026-10-08",0],["2026-10-09",0],["2026-10-10",5],["2026-10-11",3],["2026-10-12",0],["2026-10-13",0],["2026-10-14",4],["2026-10-15",8],["2026-10-16",1],["2026-10-17",5],["2026-10-18",0],["2026-10-19",2],["2026-10-20",0],["2026-10-21",1],["2026-10-22",0],["2026-10-23",0],["2026-10-24",0],["2026-10-25",0],["2026-10-26",0],["2026-10-27",0],["2026-10-28",5],["2026-10-29",0],["2026-10-30",4],["2026-10-31",5],["2026-11-01",0],["2026-11-02",0],["2026-11-03",2],["2026-11-04",0],["2026-11-05",0],["2026-11-06",0],["2026-11-07",1],["2026-11-08",0],["2026-11-09",9],["2026-11-10",0],["2026-11-11",0],["2026-11-12",0],["2026-11-13",4],["2026-11-14",2],["2026-11-15",0],["2026-11-16",0],["2026-11-17",10],["2026-11-18",1],["2026-11-19",7],["2026-11-20",0],["2026-11-21",19],["2026-11-22",17],["2026-11-23",18],["2026-11-24",27],["2026-11-25",22],["2026-11-26",20],["2026-11-27",47],["2026-11-28",0],["2026-11-29",7],["2026-11-30",7],["2026-12-01",15]]};
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $=function(s,el){return (el||document).querySelector(s)}, $$=function(s,el){return Array.prototype.slice.call((el||document).querySelectorAll(s))};
+var fmt=function(n){return n.toLocaleString('en-US')};
+
+/* ---------- icons ---------- */
+var g=null, IK='#bfe6ff', F1='rgba(110,185,255,.22)', F2='rgba(180,225,255,.12)';
+function P(a,close,fill){g.beginPath();for(var i=0;i<a.length;i+=2){if(i)g.lineTo(a[i],a[i+1]);else g.moveTo(a[i],a[i+1])}if(close)g.closePath();if(fill){g.fillStyle=fill;g.fill()}g.stroke()}
+function C(cx,cy,r,fill,n){n=n||24;var a=[];for(var i=0;i<n;i++){var th=i/n*6.2832;a.push(cx+Math.cos(th)*r,cy+Math.sin(th)*r)}P(a,true,fill)}
+function star(cx,cy,R1,r1){var a=[];for(var k=0;k<10;k++){var an=-1.5708+k*0.62832,rr=k%2?r1:R1;a.push(cx+Math.cos(an)*rr,cy+Math.sin(an)*rr)}return a}
+var ICON={
+ bolt:function(f){P([4,-24,-12,3,-1,3,-6,24,13,-5,2,-5,8,-24],true,f)},
+ scissors:function(f){g.lineWidth*=1.4;P([-8,7,7,-24]);P([8,7,-7,-24]);g.lineWidth/=1.4;C(-11,14,7,f);C(11,14,7,f)},
+ wand:function(f){g.lineWidth*=1.4;P([-20,22,-1,1]);g.lineWidth/=1.4;P(star(7,-9,14,6),true,f);P([-18,-16,-14,-12]);P([20,10,23,14])},
+ cube:function(f){P([-16,-4,6,-4,6,18,-16,18],true,f);P([-16,-4,-6,-14,16,-14,6,-4],true,F2);P([6,-4,16,-14,16,8,6,18],true,f);g.setLineDash([3,4]);P([-6,-14,-6,8,-16,18]);P([-6,8,16,8]);g.setLineDash([])},
+ brick:function(f){P([-16,-3,-16,-11,-4,-11,-4,-3],true,f);P([4,-3,4,-11,16,-11,16,-3],true,f);P([-22,-4,22,-4,22,16,-22,16],true,f)},
+ pad:function(f){P([-22,-6,-10,-10,10,-10,22,-6,24,10,16,16,8,8,-8,8,-16,16,-24,10],true,f);P([-14,-4,-14,4]);P([-18,0,-10,0]);C(10,-1,2.6,IK,10);C(16,-4,2.6,IK,10)},
+ plug:function(f){g.lineWidth*=1.4;P([-5,-8,-5,-20]);P([5,-8,5,-20]);g.lineWidth/=1.4;P([-12,-8,12,-8,9,8,-9,8],true,f);P([0,8,0,14,-6,19,3,24])},
+ book:function(f){P([0,-12,-22,-16,-22,14,0,18],true,f);P([0,-12,22,-16,22,14,0,18],true,F2);P([-17,-8,-5,-6]);P([-17,-1,-5,1]);P([5,-6,17,-8]);P([5,1,17,-1])},
+ bulb:function(f){C(0,-7,13,f);P([-6,6,-6,15,6,15,6,6],true,F2);P([-4,19,4,19]);P([-4,-6,-1,-2,1,-8,4,-4]);P([-20,-12,-24,-14]);P([20,-12,24,-14]);P([0,-24,0,-28])},
+ chats:function(f){P([-22,-18,6,-18,6,2,-9,2,-17,9,-15,2,-22,2],true,f);P([-2,-2,22,-2,22,16,17,16,19,23,10,16,-2,16],true,F2)},
+ mega:function(f){P([-18,-6,-6,-6,16,-18,16,18,-6,6,-18,6],true,f);P([-12,6,-9,18,-3,18,-6,6]);P([21,-6,26,-9]);P([21,0,27,0]);P([21,6,26,9])},
+ flag:function(f){g.lineWidth*=1.4;P([-14,-24,-14,24]);g.lineWidth/=1.4;P([-14,-22,0,-17,18,-22,18,-4,0,1,-14,-4],true,f)},
+ glass:function(f){g.lineWidth*=2;P([6,6,19,19]);g.lineWidth/=2;C(-4,-4,13,f);P([-11,-8,-6,-12])},
+ cloud:function(f){var a=[];for(var k=0;k<36;k++){var th=k/36*6.2832,rr=12+4*Math.abs(Math.sin(th*3));a.push(Math.cos(th)*rr*1.45,Math.sin(th)*rr*0.95+3)}P(a,true,f);P([-22,-16,-26,-21]);P([22,-16,26,-21]);P([0,-17,0,-24])}
+};
+function icon(c,i,x,y,sc,rot,lw){g=c;c.save();c.translate(x,y);c.rotate(rot||0);c.scale(sc,sc);c.strokeStyle=IK;c.lineWidth=(lw||1.6)/sc*sc;c.lineJoin='round';c.lineCap='round';ICON[R[i].ic](F1);c.restore()}
+
+/* thumbnails */
+$$('.slot').forEach(function(li){var i=+li.dataset.i,c=$('canvas',li).getContext('2d');c.setTransform(2,0,0,2,0,0);c.shadowColor='#3fa9ff';c.shadowBlur=8;icon(c,i,60,33,0.95,0,1.6)});
+
+/* ---------- slime ---------- */
+var stage=$('#stage'),cv=$('#c'),ctx=cv.getContext('2d');
+var W=0,H=0,dpr=1,N=44,t=0,acc=0,dragging=false;
+var S={x:0,g:0,base:100,cw:100,ch:80,q:0,qv:0,lean:0,grow:1,pts:[]};
+var ptr={x:0,y:0,vx:0,vy:0,in:false},inside=[],slotN=0,motes=[];
+function shape(){var br=RM?0:Math.sin(t*2.1)*0.012,hu=dragging?1:0;S.cw=S.base*S.grow*(1+S.q*0.22+hu*0.06);S.ch=S.base*0.8*S.grow*(1-S.q*0.3+br+hu*0.06)}
+function rest(i){var a=i/N*6.2832,c=Math.cos(a),s=Math.sin(a);var x=(c<0?-1:1)*Math.pow(Math.abs(c),0.85)*S.cw,y=s>=0?-Math.pow(s,0.9)*S.ch:-s*S.ch*0.04;x+=S.lean*S.cw*0.2*Math.max(0,-y/S.ch);return[S.x+x,S.g+y]}
+function step(dt){S.qv+=(-140*S.q-10*S.qv)*dt;S.q+=S.qv*dt;shape();var p=S.pts,d=[],i;
+ for(i=0;i<N;i++){var r=rest(i);d.push([p[i].x-r[0],p[i].y-r[1]])}
+ for(i=0;i<N;i++){var a=d[(i+N-1)%N],b=d[(i+1)%N],o=d[i],q=p[i];q.vx=(q.vx+(-170*o[0]+240*(a[0]+b[0]-2*o[0]))*dt)*0.979;q.vy=(q.vy+(-170*o[1]+240*(a[1]+b[1]-2*o[1]))*dt)*0.979}
+ for(i=0;i<N;i++){var q2=p[i];q2.x+=q2.vx*dt;q2.y+=q2.vy*dt;if(q2.y>S.g+4){q2.y=S.g+4;q2.vy*=-0.2}}}
+function inSlime(x,y,m){m=m||1;var dx=(x-S.x)/S.cw,dy=(S.g-y)/S.ch;return dy>-0.15&&dx*dx+dy*dy<m}
+function slotUV(k){var r=Math.sqrt((k+0.5)/14),a=k*2.4;return[Math.cos(a)*r*0.6,0.4+Math.sin(a)*r*0.26]}
+function layout(){var r=stage.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+ S.base=Math.max(50,Math.min(W*0.28,H*0.36,175));S.x=W*0.46;S.g=H-26;shape();S.pts=[];for(var i=0;i<N;i++){var q=rest(i);S.pts.push({x:q[0],y:q[1],vx:0,vy:0})}
+ if(!layout.done){layout.done=true;if(!RM)S.pts.forEach(function(o){o.y-=H*0.35})}
+ motes=[];for(var k=0;k<(RM?0:18);k++)motes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+0.4,s:Math.random()*8+4,ph:Math.random()*6})}
+function path(){var p=S.pts,pa=new Path2D();pa.moveTo((p[N-1].x+p[0].x)/2,(p[N-1].y+p[0].y)/2);for(var i=0;i<N;i++){var n=p[(i+1)%N];pa.quadraticCurveTo(p[i].x,p[i].y,(p[i].x+n.x)/2,(p[i].y+n.y)/2)}pa.closePath();return pa}
+function ell(x,y,rx,ry,rot,fill){ctx.beginPath();ctx.ellipse(x,y,Math.max(rx,.1),Math.max(ry,.1),rot||0,0,6.2832);ctx.fillStyle=fill;ctx.fill()}
+function draw(){
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ 
+ var gl=ctx.createRadialGradient(S.x,S.g,0,S.x,S.g,S.cw*1.6);gl.addColorStop(0,'rgba(70,160,255,.35)');gl.addColorStop(1,'rgba(70,160,255,0)');ctx.fillStyle=gl;ctx.fillRect(S.x-S.cw*1.7,S.g-S.cw*1.7,S.cw*3.4,S.cw*2);
+ ell(S.x,S.g+5,S.cw*1.05,S.cw*0.1,0,'rgba(0,10,30,.45)');
+ var pa=path(),bg=ctx.createLinearGradient(0,S.g-S.ch,0,S.g);bg.addColorStop(0,'rgba(140,210,255,.42)');bg.addColorStop(1,'rgba(50,120,230,.55)');ctx.fillStyle=bg;ctx.fill(pa);
+ ctx.save();ctx.clip(pa);
+ ctx.save();ctx.translate(S.x+S.lean*S.cw*0.1,S.g);ctx.scale(S.cw/100,S.ch/80);var w=RM?0:Math.sin(t*1.3)*1.5;
+ ell(-4,-22+w*0.3,60,20,0,'rgba(30,85,190,.75)');ell(-14,-47+w,30,21,-0.1,'rgba(30,85,190,.75)');
+ var ex=0,ey=0;if(ptr.in){var dx=ptr.x-S.x,dy=ptr.y-(S.g-S.ch*0.6),dl=Math.hypot(dx,dy)||1;ex=dx/dl*3.5;ey=dy/dl*2.5}
+ var bl=(!RM&&(t%4.3)<0.12)?0.12:1;ell(4+ex,-52+w+ey,4.5,4.5*bl,0,'#eaf7ff');
+ ctx.strokeStyle='rgba(190,230,255,.8)';ctx.lineWidth=1.3;ctx.lineCap='round';g=ctx;P([-40,-20,-14,-14]);P([-24,-12,-14,-11]);P([36,-16,54,-38]);P([34,-16,40,-17]);
+ ctx.restore();
+ ctx.shadowColor='#3fa9ff';ctx.shadowBlur=6;
+ inside.forEach(function(o){var u=slotUV(o.k);icon(ctx,o.i,S.x+(u[0]+(RM?0:Math.sin(t*0.5+o.ph)*0.06))*S.cw,S.g-(u[1]+(RM?0:Math.cos(t*0.6+o.ph)*0.05))*S.ch,0.42*S.grow,RM?0:Math.sin(t*0.4+o.ph)*0.5,1.8)});
+ ctx.shadowBlur=0;ctx.fillStyle='rgba(120,190,255,.10)';ctx.fill(pa);ctx.restore();
+ var hp=S.pts[Math.round(N*0.39)];
+ ell(hp.x*0.72+S.x*0.28,hp.y*0.72+(S.g-S.ch*0.5)*0.28,S.cw*0.15,S.ch*0.085,-0.6,'rgba(255,255,255,.85)');
+ ell(hp.x*0.55+S.x*0.45-S.cw*0.12,hp.y*0.55+(S.g-S.ch*0.5)*0.45+S.ch*0.07,S.cw*0.03,S.cw*0.03,0,'rgba(255,255,255,.85)');
+ ctx.save();ctx.shadowColor='#4fb4ff';ctx.shadowBlur=16+inside.length*1.6;ctx.lineWidth=2;ctx.strokeStyle=inside.length>=14?'#e4f5ff':'#a8dcff';ctx.stroke(pa);ctx.restore();
+ ctx.globalCompositeOperation='lighter';
+ shocks=shocks.filter(function(s){s.l+=DT;var k=s.l/0.65;if(k>=1)return false;ctx.strokeStyle='rgba(140,210,255,'+(0.55*(1-k)).toFixed(3)+')';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(S.x,S.g,S.cw*(1+k*0.9),S.cw*0.12*(1+k*0.9),0,0,6.2832);ctx.stroke();return true});
+ sparks=sparks.filter(function(p){p.l+=DT;if(p.l>p.L)return false;p.vy+=280*DT;p.x+=p.vx*DT;p.y+=p.vy*DT;ctx.globalAlpha=1-p.l/p.L;var s=p.r*7;ctx.drawImage(spr,p.x-s/2,p.y-s/2,s,s);return true});
+ ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+}
+var last=performance.now(),DT=0.016,sparks=[],shocks=[];
+function splash(){if(RM)return;for(var k=0;k<24;k++){var a=-Math.PI/2+(Math.random()-.5)*2.2,v=90+Math.random()*170;sparks.push({x:S.x+(Math.random()-.5)*S.cw*0.4,y:S.g-S.ch*0.9,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:0,L:0.5+Math.random()*0.5,r:1+Math.random()*2})}shocks.push({l:0})}
+function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;t+=dt;DT=dt;acc+=dt;while(acc>1/120){step(1/120);acc-=1/120}
+ S.grow+=((1+inside.length*0.035)-S.grow)*Math.min(1,dt*4);
+ var tg=ptr.in?Math.max(-1,Math.min(1,(ptr.x-S.x)/(W*0.4))):0;if(dragging)tg=Math.max(-1,Math.min(1,tg*1.8));S.lean+=(tg-S.lean)*Math.min(1,dt*3);
+ bgDraw(dt);draw();requestAnimationFrame(frame)}
+function local(e){var r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+var lpx=0,lpy=0,lpt=0;
+function poke(e){var p=local(e),now=performance.now(),d=Math.max(8,now-lpt)/1000;ptr.vx=ptr.vx*0.6+((p.x-lpx)/d)*0.4;ptr.vy=ptr.vy*0.6+((p.y-lpy)/d)*0.4;lpx=p.x;lpy=p.y;lpt=now;ptr.x=p.x;ptr.y=p.y;ptr.in=p.x>=0&&p.y>=0&&p.x<=W&&p.y<=H;
+ if(ptr.in)S.pts.forEach(function(o){var dd=Math.hypot(o.x-p.x,o.y-p.y);if(dd<40){var f=(1-dd/40)*0.12;o.vx+=Math.max(-300,Math.min(300,ptr.vx))*f;o.vy+=Math.max(-300,Math.min(300,ptr.vy))*f}});
+ return p}
+window.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'||dragging)poke(e)});
+cv.addEventListener('pointerdown',function(e){var p=local(e);if(inSlime(p.x,p.y)){S.qv+=4;SFX.squish();if(inside.length){var o=inside[(burp++)%inside.length];help(R[o.i].n+': '+R[o.i].d)}}});
+var burp=0;
+
+
+
+/* ---------- animated background ---------- */
+var bgc=document.getElementById('bgc'),bx=bgc.getContext('2d'),BW=0,BH=0,bdpr=1,parts=[],mx=0,my=0,tmx=0,tmy=0;
+var spr=document.createElement('canvas');spr.width=spr.height=64;(function(){var s=spr.getContext('2d'),gr=s.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(215,240,255,1)');gr.addColorStop(0.22,'rgba(120,200,255,.55)');gr.addColorStop(1,'rgba(60,150,255,0)');s.fillStyle=gr;s.fillRect(0,0,64,64)})();
+function bgLayout(){BW=innerWidth;BH=innerHeight;bdpr=Math.min(window.devicePixelRatio||1,1.5);bgc.width=Math.round(BW*bdpr);bgc.height=Math.round(BH*bdpr);parts=[];var n=Math.round(Math.max(30,Math.min(110,BW*BH/13000)));for(var i=0;i<n;i++)parts.push({x:Math.random()*BW,y:Math.random()*BH,z:0.2+Math.random()*0.8,ph:Math.random()*6.28,sp:0.4+Math.random()})}
+window.addEventListener('pointermove',function(e){tmx=e.clientX/BW-0.5;tmy=e.clientY/BH-0.5});
+function bgDraw(dt){
+ mx+=(tmx-mx)*Math.min(1,dt*2);my+=(tmy-my)*Math.min(1,dt*2);var T=RM?0:t;
+ bx.setTransform(bdpr,0,0,bdpr,0,0);bx.clearRect(0,0,BW,BH);bx.globalCompositeOperation='lighter';
+ for(var k=0;k<4;k++){var cx=BW*(0.2+k*0.24)+Math.sin(T*0.07*(k+1)+k)*BW*0.08-mx*12*(k+1),w=BW*(0.07+0.04*(k%2)),a=0.04+0.03*Math.sin(T*0.3+k*1.7);
+  bx.save();bx.translate(cx,-BH*0.15);bx.rotate(0.38);var gr=bx.createLinearGradient(-w,0,w,0);gr.addColorStop(0,'rgba(60,150,255,0)');gr.addColorStop(0.5,'rgba(90,170,255,'+a.toFixed(3)+')');gr.addColorStop(1,'rgba(60,150,255,0)');bx.fillStyle=gr;bx.fillRect(-w,0,w*2,BH*1.7);bx.restore()}
+ if(!RM){var sw=(T*0.09)%1.8-0.3;if(sw<=1.3){bx.save();bx.translate(sw*(BW+BH*0.6),0);bx.rotate(0.5);var g2=bx.createLinearGradient(-180,0,180,0);g2.addColorStop(0,'rgba(120,190,255,0)');g2.addColorStop(0.5,'rgba(130,200,255,.04)');g2.addColorStop(1,'rgba(120,190,255,0)');bx.fillStyle=g2;bx.fillRect(-180,-BH,360,BH*3);bx.restore()}}
+ var cr=cv.getBoundingClientRect();if(cr.width&&cr.bottom>0&&cr.top<BH){var rx=cr.left+S.x-mx*16,ry=cr.top+S.g-S.ch*0.55-my*16,base=Math.max(90,S.base*1.55);
+  var cg=bx.createRadialGradient(rx,ry,0,rx,ry,base*2.3);cg.addColorStop(0,'rgba(60,150,255,'+(0.12+inside.length*0.008).toFixed(3)+')');cg.addColorStop(1,'rgba(60,150,255,0)');bx.fillStyle=cg;bx.fillRect(rx-base*2.3,ry-base*2.3,base*4.6,base*4.6);
+  bx.lineWidth=1;[[1,0.06,0.16,[]],[1.42,-0.04,0.13,[2,9]],[1.9,0.025,0.09,[46,16,4,16]]].forEach(function(r,j){bx.save();bx.translate(rx,ry);bx.rotate(T*r[1]);bx.setLineDash(r[3]);bx.strokeStyle='rgba(140,205,255,'+r[2]+')';bx.beginPath();if(j===0){bx.arc(0,0,base,0.2,2.6);bx.stroke();bx.beginPath();bx.arc(0,0,base,3.3,5.9)}else bx.arc(0,0,base*r[0],0,6.2832);bx.stroke();
+   if(j===1){bx.setLineDash([]);for(var q=0;q<60;q++){var an=q/60*6.2832,l=q%5?4:10,R0=base*r[0];bx.beginPath();bx.moveTo(Math.cos(an)*R0,Math.sin(an)*R0);bx.lineTo(Math.cos(an)*(R0+l),Math.sin(an)*(R0+l));bx.stroke()}}bx.restore()})}
+ parts.forEach(function(p){if(!RM){p.y-=p.sp*p.z*16*dt;p.x+=Math.sin(T*0.4+p.ph)*p.z*6*dt;if(p.y<-20){p.y=BH+20;p.x=Math.random()*BW}}
+  var s=3+p.z*11,px=p.x-mx*46*p.z,py=p.y-my*32*p.z;bx.globalAlpha=(0.2+0.5*p.z)*(0.55+0.45*Math.sin(T*1.2+p.ph));bx.drawImage(spr,px-s/2,py-s/2,s,s)});
+ bx.globalAlpha=1;bx.globalCompositeOperation='source-over';
+}
+bgLayout();window.addEventListener('resize',bgLayout);
+
+
+/* ---------- records: contribution graph ---------- */
+var hc=document.getElementById('heat'),hx=hc.getContext('2d'),hT0=0,hHover=-1,hG=null;
+function recVal(k){var g=function(p){return p.split('.').reduce(function(a,x){return a&&a[x]},D)};
+ if(k==='best')return D.best.count+' on '+new Date(D.best.date+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+ if(k.indexOf('streak')===0)return g(k)+' days';if(k==='langs')return D.langs.slice(0,3).map(function(l){return l[0]}).join(' · ');
+ if(k==='created')return new Date(D.created).toLocaleDateString('en-US',{month:'short',year:'numeric'});return fmt(g(k))}
+function renderRec(){$$('[data-k]').forEach(function(el){el.textContent=recVal(el.dataset.k)});$('#hm-total').textContent=fmt(D.year.total);heatDraw()}
+function heatGeom(){var w=hc.clientWidth;if(!w)return null;var off=new Date(D.days[0][0]+'T00:00:00Z').getUTCDay(),cols=Math.ceil((D.days.length+off)/7),L=26,T=16,cell=Math.max(5,Math.floor((w-L)/cols)-2);return{w:w,off:off,cols:cols,L:L,T:T,cell:cell,h:T+7*(cell+2)}}
+function heatShow(){hT0=performance.now();(function f(){heatDraw();if(performance.now()-hT0<900)requestAnimationFrame(f)})()}
+function heatDraw(){var G=heatGeom();if(!G)return;hG=G;var d=Math.min(window.devicePixelRatio||1,2);if(hc.width!==Math.round(G.w*d)||hc.height!==Math.round(G.h*d)){hc.width=Math.round(G.w*d);hc.height=Math.round(G.h*d);hc.style.height=G.h+'px'}
+ hx.setTransform(d,0,0,d,0,0);hx.clearRect(0,0,G.w,G.h);hx.font='11px Barlow, sans-serif';hx.fillStyle='#8ea8cf';hx.textBaseline='top';
+ ['Mon','Wed','Fri'].forEach(function(s,i){hx.fillText(s,0,G.T+(1+i*2)*(G.cell+2)+(G.cell-11)/2)});
+ var max=1;D.days.forEach(function(x){if(x[1]>max)max=x[1]});var prog=RM?1:Math.min(1,(performance.now()-hT0)/800),lastM=-1;
+ D.days.forEach(function(x,i){var p=i+G.off,col=Math.floor(p/7),row=p%7,X=G.L+col*(G.cell+2),Y=G.T+row*(G.cell+2),c=x[1];
+  if(row===0||i===0){var m=+x[0].slice(5,7);if(m!==lastM&&+x[0].slice(8,10)<=7){lastM=m;hx.globalAlpha=1;hx.fillStyle='#8ea8cf';hx.fillText(new Date(x[0]+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',timeZone:'UTC'}),X,0)}}
+  var a=Math.max(0,Math.min(1,(prog*1.25-col/G.cols)*4));if(a<=0)return;hx.globalAlpha=a;
+  var lv=c===0?0:c<max*0.25?1:c<max*0.5?2:c<max*0.75?3:4;hx.fillStyle=['rgba(70,120,200,.2)','rgba(70,150,255,.4)','rgba(85,170,255,.62)','rgba(120,195,255,.85)','#d6f0ff'][lv];
+  if(lv===4){hx.shadowColor='#4fb4ff';hx.shadowBlur=8}hx.fillRect(X,Y,G.cell,G.cell);hx.shadowBlur=0;
+  if(i===hHover){hx.strokeStyle='#fff';hx.lineWidth=1.5;hx.strokeRect(X-1,Y-1,G.cell+2,G.cell+2)}});hx.globalAlpha=1}
+hc.addEventListener('pointermove',function(e){if(!hG)return;var r=hc.getBoundingClientRect(),x=e.clientX-r.left-hG.L,y=e.clientY-r.top-hG.T,col=Math.floor(x/(hG.cell+2)),row=Math.floor(y/(hG.cell+2)),i=col*7+row-hG.off;
+ if(x<0||y<0||row>6||i<0||i>=D.days.length){if(hHover!==-1){hHover=-1;heatDraw()}return}if(i!==hHover){hHover=i;heatDraw();var dd=D.days[i];SFX.cursor();help((dd[1]||'No')+' contribution'+(dd[1]===1?'':'s')+' on '+new Date(dd[0]+'T00:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}))}});
+hc.addEventListener('pointerleave',function(){hHover=-1;heatDraw()});
+window.addEventListener('resize',function(){if(cat===4)heatDraw()});
+var liveF={};
+function loadStats(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(j&&j.days&&j.year){var keep={stars:D.stars,followers:D.followers,publicRepos:D.publicRepos};D=j;if(liveF.stars)D.stars=keep.stars;if(liveF.followers){D.followers=keep.followers;D.publicRepos=keep.publicRepos}renderRec();stats()}})}
+loadStats('https://raw.githubusercontent.com/EL4CTEO/EL4CTEO.github.io/main/data.json').catch(function(){return loadStats('data.json')}).catch(function(){});
+
+/* ---------- sfx (synthesized, Web Audio) ---------- */
+var AC=null,MST=null,REV=null,muted=false,lastCur=0;try{muted=localStorage.getItem('el4-mute')==='1'}catch(_){}
+function ac(){if(AC)return AC;var K=window.AudioContext||window.webkitAudioContext;if(!K)return null;AC=new K();MST=AC.createGain();MST.gain.value=0.5;MST.connect(AC.destination);
+ REV=AC.createConvolver();var len=Math.floor(AC.sampleRate*1.4),b=AC.createBuffer(2,len,AC.sampleRate);for(var ch=0;ch<2;ch++){var d=b.getChannelData(ch);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}REV.buffer=b;var rg=AC.createGain();rg.gain.value=0.35;REV.connect(rg);rg.connect(MST);return AC}
+function unlock(){var a=ac();if(a&&a.state==='suspended')a.resume()}
+window.addEventListener('pointerdown',unlock,true);window.addEventListener('keydown',unlock,true);
+function live(){var a=ac();return a&&!muted&&a.state==='running'?a:null}
+function tone(o){var a=live();if(!a)return;var t0=a.currentTime+(o.at||0),os=a.createOscillator(),g=a.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(o.f,t0);if(o.f2)os.frequency.exponentialRampToValueAtTime(o.f2,t0+(o.sw||o.d));
+ g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(o.v||0.1,t0+(o.a||0.005));g.gain.exponentialRampToValueAtTime(0.0001,t0+o.d);os.connect(g);g.connect(MST);if(o.rev)g.connect(REV);os.start(t0);os.stop(t0+o.d+0.05)}
+function noise(o){var a=live();if(!a)return;var t0=a.currentTime+(o.at||0),len=Math.ceil(a.sampleRate*o.d),b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+ var s=a.createBufferSource();s.buffer=b;var f=a.createBiquadFilter();f.type='bandpass';f.Q.value=o.q||2;f.frequency.setValueAtTime(o.f,t0);f.frequency.exponentialRampToValueAtTime(o.f2||o.f,t0+o.d);
+ var g=a.createGain();g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(o.v||0.08,t0+o.d*0.3);g.gain.exponentialRampToValueAtTime(0.0001,t0+o.d);s.connect(f);f.connect(g);g.connect(MST);if(o.rev)g.connect(REV);s.start(t0)}
+var SFX={
+ cursor:function(){var n=performance.now();if(n-lastCur<35)return;lastCur=n;tone({f:1850,f2:1500,d:0.05,v:0.05});tone({f:3700,d:0.03,v:0.012})},
+ confirm:function(){tone({f:1046.5,type:'triangle',d:0.09,v:0.09});tone({f:1568,type:'triangle',d:0.16,v:0.09,at:0.055,rev:true})},
+ back:function(){tone({f:900,f2:520,type:'triangle',d:0.12,v:0.08})},
+ whoosh:function(){noise({f:400,f2:2400,d:0.42,v:0.05,q:1.2})},
+ gulp:function(){tone({f:320,f2:90,d:0.22,v:0.22,sw:0.18});tone({f:520,f2:180,d:0.12,v:0.08,at:0.05});tone({f:700,f2:1400,d:0.06,v:0.04,at:0.2})},
+ skill:function(){[1318.5,1975.5,2637].forEach(function(f,k){tone({f:f,d:0.9,v:0.06,at:0.12+k*0.07,rev:true});tone({f:f*2,d:0.4,v:0.012,at:0.12+k*0.07})})},
+ level:function(){[523.25,659.25,783.99,1046.5].forEach(function(f,k){tone({f:f,type:'triangle',d:0.25,v:0.05,at:0.45+k*0.06,rev:true})})},
+ max:function(){[523.25,659.25,783.99,1046.5,1318.5,1568].forEach(function(f,k){tone({f:f,type:'triangle',d:0.3,v:0.06,at:k*0.08,rev:true})});[523.25,659.25,783.99,1046.5].forEach(function(f){tone({f:f,d:1.6,v:0.05,at:0.5,a:0.03,rev:true})})},
+ squish:function(){tone({f:170,f2:290,d:0.1,v:0.16,sw:0.06});tone({f:290,f2:140,d:0.18,v:0.1,at:0.07})},
+ release:function(){tone({f:110,f2:520,d:0.35,v:0.16});[0,0.08,0.15,0.24].forEach(function(at,k){tone({f:500+k*180,f2:900+k*200,d:0.06,v:0.05,at:0.25+at})})},
+ pick:function(){tone({f:1200,f2:1700,d:0.06,v:0.05})}
+};
+
+/* ---------- OST player (assets/ost.mp3) ---------- */
+var MUS={on:true,started:false,playing:false,fade:0},ost=document.getElementById('ost'),VOL=0.45;
+try{MUS.on=localStorage.getItem('el4-music')!=='0'}catch(_){}
+var musBtn=document.getElementById('mus');
+ost.addEventListener('error',function(){musBtn.style.display='none';MUS.playing=false});
+ost.addEventListener('loadedmetadata',function(){musBtn.style.display=''});
+function fadeTo(v,ms,done){cancelAnimationFrame(MUS.fade);var from=ost.volume,t0=performance.now();(function f(n){var k=Math.min(1,Math.max(0,(n-t0)/ms));ost.volume=from+(v-from)*k;if(k<1)MUS.fade=requestAnimationFrame(f);else if(done)done()})(t0)}
+function musStart(){if(!MUS.on||MUS.playing||document.hidden||ost.error)return;MUS.playing=MUS.started=true;ost.volume=0;var p=ost.play();if(p&&p.catch)p.catch(function(){MUS.playing=false});fadeTo(VOL,2500)}
+function musStop(){if(!MUS.playing)return;MUS.playing=false;if(document.hidden){ost.pause();return}fadeTo(0,600,function(){if(!MUS.playing)ost.pause()})}
+function musDuck(){if(!MUS.playing)return;fadeTo(VOL*0.45,120,function(){setTimeout(function(){if(MUS.playing)fadeTo(VOL,1200)},700)})}
+function paintMus(){musBtn.textContent='♫ Music '+(MUS.on?'On':'Off');musBtn.setAttribute('aria-pressed',String(MUS.on))}
+function toggleMus(){if(ost.error)return;MUS.on=!MUS.on;try{localStorage.setItem('el4-music',MUS.on?'1':'0')}catch(_){}paintMus();if(MUS.on)musStart();else musStop()}
+musBtn.addEventListener('click',toggleMus);paintMus();
+window.addEventListener('pointerdown',function(){musStart()},true);window.addEventListener('keydown',function(){musStart()},true);
+document.addEventListener('visibilitychange',function(){if(document.hidden)musStop();else if(MUS.started)musStart()});
+
+var sndBtn=document.getElementById('snd');
+function paintSnd(){sndBtn.textContent='♪ Sound '+(muted?'Off':'On');sndBtn.setAttribute('aria-pressed',String(!muted))}
+function toggleSnd(){muted=!muted;try{localStorage.setItem('el4-mute',muted?'1':'0')}catch(_){}paintSnd();if(!muted){unlock();setTimeout(SFX.confirm,30)}}
+sndBtn.addEventListener('click',toggleSnd);paintSnd();
+
+/* ---------- UI state ---------- */
+var mis=$$('.mi'),cats=$$('.cat'),ttl=$('#ttl'),helpEl=$('#help'),banner=$('#banner'),ghost=$('#ghost'),gctx=$('canvas',ghost).getContext('2d');
+var mcur=$('#mcur'),dK=$('#d-k'),dS=$('#d-s'),dN=$('#d-n'),dD=$('#d-d'),detEl=$('#detail'),lastDet='';
+var cat=0,menuSel=0,focus='menu',sel=[0,0,0,0],absorbed={},pending={},TOTAL=0,followers=164,repos=18;
+function rows(c){return $$('.slot,.rrow',cats[c==null?cat:c])}
+function help(s){if(helpEl.textContent===s)return;helpEl.textContent=s;helpEl.classList.remove('sw');void helpEl.offsetWidth;helpEl.classList.add('sw')}
+function placeCur(){var m=mis[menuSel];if(!m||!m.offsetHeight)return;mcur.style.top=(m.offsetTop+m.offsetHeight/2-4)+'px';mcur.classList.toggle('dim',focus!=='menu')}
+function detail(it){if(it&&it.rec){var kk='rec'+it.rec.dataset.h;dK.textContent='Records';dS.textContent='updated '+new Date(D.updated).toLocaleDateString('en-US',{month:'short',day:'numeric'});dN.textContent=$('.rl',it.rec).textContent+': '+$('.rv',it.rec).textContent;dD.textContent=it.rec.dataset.h;if(kk!==lastDet){lastDet=kk;detEl.classList.remove('sw');void detEl.offsetWidth;detEl.classList.add('sw')}return}var key=it?it.n:'cat'+cat;var c=CATS[cat],tot=0,a=0;if(cat===4){dK.textContent='Records';dS.textContent='updated '+new Date(D.updated).toLocaleDateString('en-US',{month:'short',day:'numeric'});dN.textContent=c.t;dD.textContent=c.h;if(lastDet!=='cat4'){lastDet='cat4';detEl.classList.remove('sw');void detEl.offsetWidth;detEl.classList.add('sw')}return}R.forEach(function(x,i){if(x.g===cat){tot++;if(absorbed[i])a++}});
+ if(it){dK.textContent=it.l+' · '+it.k;dS.textContent='★ '+fmt(it.s);dN.textContent=it.n;dD.textContent=it.d}else{dK.textContent='Category';dS.textContent=a+' / '+tot+' absorbed';dN.textContent=c.t;dD.textContent=c.h}
+ if(key!==lastDet){lastDet=key;detEl.classList.remove('sw');void detEl.offsetWidth;detEl.classList.add('sw')}}
+function tw(el,to){var from=el._v==null?to:el._v;el._v=to;if(RM||from===to){el.textContent=fmt(to);return}var t0=performance.now();(function f(n){var k=Math.max(0,Math.min(1,(n-t0)/650));k=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(from+(to-from)*k));if(k<1&&el._v===to)requestAnimationFrame(f)})(t0)}
+function setMenu(k){if(k!==menuSel)SFX.cursor();menuSel=k;mis.forEach(function(m,j){m.classList.toggle('on',j===k)});var m=mis[k];placeCur();
+ if(m.dataset.cat!=null){showCat(+m.dataset.cat)}else help({sponsor:'Everything here is free and MIT. Sponsoring keeps the slime fed.',github:'All repositories on GitHub.',contact:'Email me: el4cteoreal@gmail.com',release:'Spit every absorbed tool back out.'}[m.dataset.act])}
+function showCat(c,force){var ch=c!==cat||force;cat=c;cats.forEach(function(o,j){o.classList.toggle('on',j===c)});if(ch){ttl.textContent=CATS[c].t;ttl.classList.remove('sw');void ttl.offsetWidth;ttl.classList.add('sw');if(c===4)heatShow();rows(c).forEach(function(li,j){li.style.animation='none';void li.offsetWidth;li.style.animation=RM?'':'rowIn .38s cubic-bezier(.2,.7,.2,1) '+(j*45)+'ms both'})}if(focus==='menu'){help(CATS[c].h);detail(null)}paintSel()}
+function paintSel(){placeCur();$$('.slot,.rrow').forEach(function(li){li.classList.remove('on')});if(focus!=='list'){detail(null);return}var r=rows(),li=r[sel[cat]];if(!li)return;li.classList.add('on');if(li.classList.contains('rrow')){help(li.dataset.h);detail({rec:li})}else{var it=R[+li.dataset.i];help(it.d);detail(it)}
+ var box=$('#slots'),top=li.offsetTop-box.offsetTop;if(top<box.scrollTop)box.scrollTop=top-6;else if(top+li.offsetHeight>box.scrollTop+box.clientHeight)box.scrollTop=top+li.offsetHeight-box.clientHeight+6}
+function selRow(k){var nk=Math.max(0,Math.min(rows().length-1,k));if(nk!==sel[cat]||focus!=='list')SFX.cursor();focus='list';sel[cat]=nk;paintSel()}
+function toMenu(){if(focus==='list')SFX.back();focus='menu';paintSel();help(CATS[cat].h);detail(null)}
+
+/* stats */
+function stats(){var n=inside.length,exp=0;inside.forEach(function(o){exp+=R[o.i].s});
+ var lvEl=$('#lv'),lvT=n>=14?'MAX':String(1+n);if(lvEl.textContent!==lvT){lvEl.textContent=lvT;if(stats.ready){lvEl.classList.remove('pop');void lvEl.offsetWidth;lvEl.classList.add('pop')}}tw($('#exp'),exp);tw($('#expmax'),TOTAL);
+ $('#sk').textContent=n;$('#skb').style.width=(n/14*100)+'%';$('#fl').textContent=fmt(followers);$('#rp').textContent=fmt(D.year.total);tw($('#tot'),TOTAL);
+ [0,1,2,3].forEach(function(c){var r=R.filter(function(x){return x.g===c}),a=0;R.forEach(function(x,i){if(x.g===c&&absorbed[i])a++});$('[data-cnt="'+c+'"]').textContent=a+'/'+r.length});if(focus==='menu')detail(null);stats.ready=true}
+function calcTotal(){TOTAL=0;R.forEach(function(r){TOTAL+=r.s})}
+
+var bt=0;
+function flash(k,n){$('small',banner).textContent=k;$('b',banner).textContent=n;banner.classList.remove('on');void banner.offsetWidth;banner.classList.add('on');clearTimeout(bt);bt=setTimeout(function(){banner.classList.remove('on')},2600)}
+
+function absorb(i,from){
+ if(absorbed[i]||pending[i])return;pending[i]=true;SFX.confirm();SFX.whoosh();
+ gctx.clearRect(0,0,240,132);gctx.drawImage($('.slot[data-i="'+i+'"] canvas'),0,0);
+ var cr=cv.getBoundingClientRect(),tx=cr.left+S.x-60,ty=cr.top+S.g-S.ch*0.45-33;
+ if(!cr.width||cr.bottom<0||cr.top>innerHeight){land(i);return}
+ ghost.style.display='block';
+ var an=ghost.animate([{transform:'translate('+from.left+'px,'+from.top+'px) scale(1)',opacity:1},{transform:'translate('+tx+'px,'+ty+'px) scale(.25)',opacity:.5}],{duration:RM?1:480,easing:'cubic-bezier(.55,0,.85,.4)',fill:'forwards'});
+ var done=false;function fin(){if(done)return;done=true;ghost.style.display='none';an.cancel();land(i)}an.onfinish=fin;setTimeout(fin,RM?20:520);
+}
+function land(i){delete pending[i];absorbed[i]=true;inside.push({i:i,k:slotN++,ph:Math.random()*6});S.qv+=5;SFX.gulp();SFX.skill();if(inside.length<14)SFX.level();
+ var li=$('.slot[data-i="'+i+'"]');li.classList.add('ab');$('.st8',li).textContent='Absorbed';$('.ab-b',li).textContent='Absorbed';
+ splash();musDuck();stats();flash('Skill Acquired',R[i].n);var lu=$('#lvup');lu.classList.remove('on');void lu.offsetWidth;lu.classList.add('on');
+ if(inside.length===14)setTimeout(function(){S.qv+=7;SFX.max();flash('Max Level','All 14 tools absorbed');help('Every tool absorbed. If one saved you time, Sponsor keeps the slime fed.')},2700)}
+function release(){if(!inside.length){SFX.back();return}SFX.release();inside=[];slotN=0;absorbed={};S.qv-=6;$$('.slot').forEach(function(li){li.classList.remove('ab');$('.st8',li).textContent='Not absorbed';$('.ab-b',li).textContent='Absorb'});stats();flash('Released','Skills returned')}
+function absorbSel(){var li=rows()[sel[cat]];if(!li||li.classList.contains('rrow'))return;var i=+li.dataset.i;if(absorbed[i]){SFX.confirm();window.open('https://github.com/EL4CTEO/'+R[i].n,'_blank','noopener');return}absorb(i,$('.thumb',li).getBoundingClientRect())}
+
+/* menu events */
+mis.forEach(function(m,k){
+ m.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches){focus='menu';setMenu(k)}});
+ m.addEventListener('click',function(){if(m.dataset.cat!=null){setMenu(k);SFX.confirm();focus='list';paintSel()}else if(m.href){SFX.confirm()}else if(m.dataset.act==='release'){release()}});
+});
+/* row events */
+var down=null;
+$$('.slot,.rrow').forEach(function(li){
+ var c=+li.closest('.cat').dataset.cat,k=rows(c).indexOf(li);
+ li.addEventListener('mouseenter',function(){if(!down&&matchMedia('(hover:hover)').matches){if(focus!=='list'||sel[cat]!==k)SFX.cursor();focus='list';sel[cat]=k;paintSel()}});
+ li.addEventListener('click',function(e){if(e.target.closest('a'))return;if(e.target.closest('.ab-b')){sel[cat]=k;focus='list';absorbSel();return}if(focus!=='list'||sel[cat]!==k)SFX.cursor();focus='list';sel[cat]=k;paintSel()});
+ li.addEventListener('dblclick',function(e){if(e.target.closest('.btn'))return;sel[cat]=k;absorbSel()});
+ li.addEventListener('pointerdown',function(e){if(li.dataset.i==null)return;if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('.btn'))return;down={i:+li.dataset.i,x:e.clientX,y:e.clientY}});
+});
+window.addEventListener('pointermove',function(e){if(!down)return;if(!dragging&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>8&&!absorbed[down.i]){dragging=true;document.body.classList.add('dragging');gctx.clearRect(0,0,240,132);gctx.drawImage($('.slot[data-i="'+down.i+'"] canvas'),0,0);ghost.style.display='block';SFX.pick()}
+ if(dragging)ghost.style.transform='translate('+(e.clientX-60)+'px,'+(e.clientY-33)+'px) scale(.9)'});
+window.addEventListener('pointerup',function(e){if(!down)return;var d=down;down=null;if(!dragging)return;dragging=false;document.body.classList.remove('dragging');var p=local(e);
+ if(inSlime(p.x,p.y,1.7)){ghost.style.display='none';absorb(d.i,{left:e.clientX-60,top:e.clientY-33})}else{ghost.style.display='none';SFX.back()}});
+
+/* keyboard */
+window.addEventListener('keydown',function(e){var k=e.key;if(k==='m'||k==='M'){toggleSnd();return}if(k==='n'||k==='N'){toggleMus();return}
+ if(focus==='menu'){
+  if(k==='ArrowDown'){setMenu((menuSel+1)%mis.length);e.preventDefault()}
+  else if(k==='ArrowUp'){setMenu((menuSel-1+mis.length)%mis.length);e.preventDefault()}
+  else if(k==='Enter'||k==='ArrowRight'){var m=mis[menuSel];if(m.dataset.cat!=null){SFX.confirm();focus='list';paintSel()}else if(k==='Enter'){if(m.dataset.act==='release')release();else{SFX.confirm();if(m.dataset.act==='contact')location.href=m.href;else window.open(m.href,'_blank','noopener')}}e.preventDefault()}
+ } else {
+  if(k==='ArrowDown'){selRow(sel[cat]+1);e.preventDefault()}
+  else if(k==='ArrowUp'){selRow(sel[cat]-1);e.preventDefault()}
+  else if(k==='Enter'){absorbSel();e.preventDefault()}
+  else if(k==='Escape'||k==='ArrowLeft'||k==='Backspace'){toMenu();e.preventDefault()}
+  else if(k==='o'||k==='O'){var li=rows()[sel[cat]];if(li)SFX.confirm();if(li)window.open('https://github.com/EL4CTEO/'+R[+li.dataset.i].n,'_blank','noopener')}
+ }});
+
+/* clock */
+var t0=Date.now();function pad(n,l){return String(n).padStart(l,'0')}
+setInterval(function(){var s=Math.floor((Date.now()-t0)/1000);$('#clock').textContent=pad(Math.floor(s/3600),3)+':'+pad(Math.floor(s/60)%60,2)+':'+pad(s%60,2)},1000);
+
+/* init */
+calcTotal();stats();layout();mis.forEach(function(m,k){m.style.animationDelay=(0.25+k*0.05)+'s'});showCat(0,true);requestAnimationFrame(placeCur);window.addEventListener('resize',placeCur);
+var rz=0;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){var keep=inside;layout();inside=keep},120)});
+var pre=+(new URLSearchParams(location.search).get('eat')||0);for(var i=0;i<Math.min(pre,14);i++){absorbed[i]=true;inside.push({i:i,k:slotN++,ph:Math.random()*6});var li=$('.slot[data-i="'+i+'"]');li.classList.add('ab');$('.st8',li).textContent='Absorbed';$('.ab-b',li).textContent='Absorbed'}
+S.grow=1+inside.length*0.035;stats();
+if(new URLSearchParams(location.search).get('sel')){focus='list';paintSel()}
+requestAnimationFrame(frame);
+fetch('https://api.github.com/users/EL4CTEO/repos?per_page=100').then(function(r){return r.ok?r.json():null}).then(function(rp){if(!Array.isArray(rp))return;rp.forEach(function(x){R.forEach(function(it){if(it.n===x.name)it.s=x.stargazers_count});$$('[data-s="'+x.name+'"]').forEach(function(el){el.textContent=fmt(x.stargazers_count)})});calcTotal();D.stars=TOTAL;liveF.stars=1;renderRec();stats()}).catch(function(){});
+fetch('https://api.github.com/users/EL4CTEO').then(function(r){return r.ok?r.json():null}).then(function(u){if(!u)return;followers=u.followers||followers;repos=u.public_repos||repos;D.followers=followers;D.publicRepos=repos;liveF.followers=1;renderRec();stats()}).catch(function(){});
 })();
 </script>
 </body>
