@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EL4CTEO — Tool Catalogue</title>
+<meta name="description" content="Open-source tools for people who code with AI agents: the -anything CLIs, Agent Skills for Blender, Godot and Roblox, and MCP servers. All free and MIT.">
+<meta property="og:title" content="EL4CTEO — Tool Catalogue">
+<meta property="og:description" content="Open-source tools for people who code with AI agents. All free and MIT.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://el4cteo.github.io/">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/215285446?v=4">
+<meta name="theme-color" content="#f1ece1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d9480f'/%3E%3Cpath d='M9 8h14v4H13v2h8v4h-8v2h10v4H9z' fill='%23f1ece1'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f1ece1; --ink:#17150f; --mute:#6b6557; --line:#17150f; --accent:#d9480f; --dot:rgba(23,21,15,.13);
+  --disp:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#14130f; --ink:#ece6d8; --mute:#989080; --line:#ece6d8; --accent:#ff6a2b; --dot:rgba(236,230,216,.1);}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.5;
+  background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:22px 22px}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.sheet{background:var(--paper);border-left:1.5px solid var(--line);border-right:1.5px solid var(--line)}
+
+/* top strip */
+.strip{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;padding:12px clamp(14px,3vw,32px);
+  border-bottom:1.5px solid var(--line);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.strip b{color:var(--accent);font-weight:600}
+
+/* hero */
+.hero{padding:clamp(28px,6vw,72px) clamp(14px,3vw,32px) clamp(24px,4vw,48px);border-bottom:1.5px solid var(--line);position:relative}
+h1{font-family:var(--disp);font-stretch:62%;font-weight:900;text-transform:uppercase;margin:0;
+  font-size:clamp(3.6rem,15.5vw,13.5rem);line-height:.8;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--accent)}
+.hero-b{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-top:clamp(20px,4vw,44px)}
+.lede{max-width:56ch;font-size:clamp(14px,1.5vw,17px);margin:0}
+.lede strong{font-weight:600;background:var(--ink);color:var(--paper);padding:0 .35em}
+.stamp{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);padding:8px 14px 8px 8px;transform:rotate(-2deg)}
+.stamp img{width:52px;height:52px;display:block;filter:grayscale(1) contrast(1.1);border:1.5px solid var(--line)}
+.stamp span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;line-height:1.35}
+.stamp span b{display:block;font-family:var(--disp);font-stretch:75%;font-weight:800;font-size:20px;letter-spacing:0}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1.5px solid var(--line)}
+.stat{padding:16px clamp(14px,3vw,32px);border-right:1.5px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--disp);font-stretch:70%;font-weight:800;font-size:clamp(2rem,5vw,3.6rem);line-height:1}
+.stat span{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
+
+/* plates */
+.plates{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1.5px solid var(--line)}
+.plate{display:flex;flex-direction:column;padding:clamp(16px,2.4vw,28px);border-right:1.5px solid var(--line);transition:background .15s,color .15s}
+.plate:last-child{border-right:0}
+.plate:hover{background:var(--ink);color:var(--paper)}
+.plate-t{display:flex;justify-content:space-between;font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.plate svg{width:100%;height:auto;margin:18px 0 14px;display:block}
+.plate h3{font-family:var(--disp);font-stretch:68%;font-weight:900;text-transform:uppercase;font-size:clamp(1.9rem,3.4vw,2.9rem);line-height:.9;margin:0 0 10px}
+.plate p{margin:0 0 18px;font-size:13px}
+.plate-f{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px dashed currentColor;padding-top:10px;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.plate-f b{font-family:var(--disp);font-stretch:75%;font-weight:800;font-size:22px;letter-spacing:0;color:var(--accent)}
+
+/* sections */
+.sec{border-bottom:1.5px solid var(--line)}
+.sec-h{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding:22px clamp(14px,3vw,32px) 12px}
+.sec-n{color:var(--accent);font-weight:600}
+.sec-h h2{font-family:var(--disp);font-stretch:68%;font-weight:900;text-transform:uppercase;font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1;margin:0}
+.sec-note{margin-left:auto;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
+.row{display:grid;grid-template-columns:64px minmax(170px,230px) 1fr 96px 86px 24px;gap:16px;align-items:baseline;
+  padding:13px clamp(14px,3vw,32px);border-top:1px solid var(--line);transition:background .15s,color .15s}
+.row:hover{background:var(--ink);color:var(--paper)}
+.pn{font-size:12px;color:var(--accent);font-weight:600}
+.nm{font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.ds{font-size:13px}
+.lg{font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.st{text-align:right;white-space:nowrap}
+.go{text-align:right}
+
+/* order form */
+.order{display:grid;grid-template-columns:1.2fr 1fr;border-bottom:1.5px solid var(--line)}
+.order>div{padding:clamp(20px,4vw,44px) clamp(14px,3vw,32px)}
+.order>div:first-child{border-right:1.5px solid var(--line)}
+.order h2{font-family:var(--disp);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(2.4rem,7vw,5.5rem);line-height:.84;margin:0 0 16px}
+.order p{margin:0;max-width:44ch}
+.form{font-size:13px}
+.form dl{margin:0 0 20px}
+.form dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:7px 0;text-transform:uppercase;letter-spacing:.06em}
+.form dd{margin:0;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:1.5px solid var(--line);padding:11px 18px;text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:600;transition:background .15s,color .15s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.p{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.p:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+footer{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;padding:14px clamp(14px,3vw,32px) 28px;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
+
+@media (max-width:900px){
+  .plates{grid-template-columns:1fr}
+  .plate{border-right:0;border-bottom:1.5px solid var(--line)}
+  .plate:last-child{border-bottom:0}
+  .plate svg{max-width:420px}
+  .order{grid-template-columns:1fr}
+  .order>div:first-child{border-right:0;border-bottom:1.5px solid var(--line)}
+  .row{grid-template-columns:60px minmax(0,1fr) auto;grid-template-areas:"pn nm st" ". ds ds" ". lg lg";gap:4px 12px}
+  .pn{grid-area:pn}.nm{grid-area:nm}.ds{grid-area:ds}.lg{grid-area:lg;color:var(--mute)}.st{grid-area:st}.go{display:none}
+  .row:hover .lg{color:inherit}
+}
+@media (max-width:640px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1.5px solid var(--line)}
+  .hero-b{grid-template-columns:1fr}
+  .stamp{justify-self:start}
+  .sec-note{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="sheet">
+
+  <div class="strip">
+    <span><b>EL4CTEO</b> Tool Works</span>
+    <span>Catalogue No. 01</span>
+    <span>Agent-grade hardware</span>
+    <span>Est. 2025</span>
+  </div>
+
+  <header class="hero">
+    <h1>Tools I<br>wish I <em>had.</em></h1>
+    <div class="hero-b">
+      <p class="lede">Open-source tools for people who code with AI agents. Ex-Roblox dev, now building the CLIs, Agent Skills and MCP servers I kept needing. <strong>All free. All MIT.</strong></p>
+      <a class="stamp" href="https://github.com/EL4CTEO">
+        <img src="https://avatars.githubusercontent.com/u/215285446?v=4&amp;s=104" alt="EL4CTEO avatar" width="52" height="52">
+        <span>Made by<b>EL4CTEO</b>github.com/EL4CTEO</span>
+      </a>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b id="t-stars">10,062</b><span>GitHub stars</span></div>
+    <div class="stat"><b id="t-foll">164</b><span>Followers</span></div>
+    <div class="stat"><b>14</b><span>Tools in stock</span></div>
+    <div class="stat"><b>$0</b><span>Price, every item</span></div>
+  </div>
+
+  <div class="plates">
+    <a class="plate" href="https://github.com/EL4CTEO/fast-anything">
+      <div class="plate-t"><span>Plate A</span><span>FA-01</span></div>
+      <svg viewBox="0 0 300 150" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="A bar where only the 5% hot path is highlighted">
+        <rect x="10" y="52" width="280" height="44"/>
+        <rect x="150" y="52" width="16" height="44" fill="var(--accent)" stroke="var(--accent)"/>
+        <path d="M10 112v14M290 112v14M10 119h280" stroke-width="1"/>
+        <path d="M150 40V26M166 40V26M150 33h16" stroke="var(--accent)" stroke-width="1"/>
+        <text x="174" y="37" fill="var(--accent)" stroke="none" font-family="IBM Plex Mono,monospace" font-size="11">5% → Rust</text>
+        <text x="150" y="142" fill="currentColor" stroke="none" font-family="IBM Plex Mono,monospace" font-size="11" text-anchor="middle">your app, untouched</text>
+      </svg>
+      <h3>fast-anything</h3>
+      <p>Don't rewrite it in Rust. Rewrite the 5% that's slow, and prove it behaves the same.</p>
+      <div class="plate-f"><span>Rust · CLI</span><span><b data-stars="fast-anything">5,293</b> ★</span></div>
+    </a>
+    <a class="plate" href="https://github.com/EL4CTEO/blender-skills">
+      <div class="plate-t"><span>Plate B</span><span>SK-BL</span></div>
+      <svg viewBox="0 0 300 150" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="A dimensioned wireframe cube">
+        <path d="M150 20l62 32v54l-62 32-62-32V52z"/>
+        <path d="M88 52l62 32 62-32M150 84v54"/>
+        <path d="M150 20v64M88 106l62-32 62 32" stroke-dasharray="3 4" stroke-width="1"/>
+        <circle cx="150" cy="84" r="4" fill="var(--accent)" stroke="var(--accent)"/>
+        <path d="M232 52h18M232 106h18M241 52v54" stroke-width="1"/>
+        <text x="256" y="83" fill="currentColor" stroke="none" font-family="IBM Plex Mono,monospace" font-size="11">2 m</text>
+        <text x="20" y="34" fill="var(--accent)" stroke="none" font-family="IBM Plex Mono,monospace" font-size="11">bpy</text>
+      </svg>
+      <h3>blender-skills</h3>
+      <p>Professional Blender workflows as Agent Skills: modeling, UVs, PBR, rigging, export and QA.</p>
+      <div class="plate-f"><span>Python · Skills</span><span><b data-stars="blender-skills">3,970</b> ★</span></div>
+    </a>
+    <a class="plate" href="https://github.com/EL4CTEO/shrink-anything">
+      <div class="plate-t"><span>Plate C</span><span>SA-02</span></div>
+      <svg viewBox="0 0 300 150" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="A block with dead parts cut away">
+        <rect x="30" y="34" width="130" height="82"/>
+        <rect x="160" y="34" width="70" height="38" stroke-dasharray="4 4" stroke-width="1"/>
+        <rect x="160" y="72" width="110" height="44" stroke-dasharray="4 4" stroke-width="1"/>
+        <path d="M172 44l46 18M218 44l-46 18M180 82l70 24M250 82l-70 24" stroke="var(--accent)" stroke-width="1"/>
+        <path d="M30 128v10M160 128v10M30 133h130" stroke-width="1"/>
+        <text x="95" y="80" fill="currentColor" stroke="none" font-family="IBM Plex Mono,monospace" font-size="11" text-anchor="middle">tests: pass</text>
+        <text x="236" y="28" fill="var(--accent)" stroke="none" font-family="IBM Plex Mono,monospace" font-size="11" text-anchor="middle">dead code</text>
+      </svg>
+      <h3>shrink-anything</h3>
+      <p>Less code, same tests passing. Every cut is kept only if your own tests still pass.</p>
+      <div class="plate-f"><span>Rust · CLI</span><span><b data-stars="shrink-anything">481</b> ★</span></div>
+    </a>
+  </div>
+
+  <main>
+    <section class="sec">
+      <header class="sec-h"><span class="sec-n">§ 1</span><h2>The -anything line</h2><span class="sec-note">CLIs that prove their own work</span></header>
+      <div class="rows">
+      <a class="row" href="https://github.com/EL4CTEO/fast-anything">
+        <span class="pn">FA-01</span>
+        <span class="nm">fast-anything</span>
+        <span class="ds">Don't rewrite it in Rust. Rewrite the 5% that's slow: profile, port the hot functions with your coding agent, prove they behave the same.</span>
+        <span class="lg">Rust</span>
+        <span class="st"><b data-stars="fast-anything">5,293</b> ★</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="row" href="https://github.com/EL4CTEO/shrink-anything">
+        <span class="pn">SA-02</span>
+        <span class="nm">shrink-anything</span>
+        <span class="ds">Deletes dead code, files, dependencies and assets, and keeps each cut only if your own tests still pass.</span>
+        <span class="lg">Rust</span>
+        <span class="st"><b data-stars="shrink-anything">481</b> ★</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="row" href="https://github.com/EL4CTEO/anything-anything">
+        <span class="pn">AA-03</span>
+        <span class="nm">anything-anything</span>
+        <span class="ds">Make your own -anything tool: describe it in a line, your agent builds it in any stack, its own examples prove it works.</span>
+        <span class="lg">Rust</span>
+        <span class="st"><b data-stars="anything-anything">27</b> ★</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      </div>
+    </section>
+    <section class="sec">
+      <header class="sec-h"><span class="sec-n">§ 2</span><h2>Agent Skills</h2><span class="sec-note">Claude Code · Codex · Cursor · Gemini CLI · Copilot</span></header>
+      <div class="rows">
+      <a class="row" href="https://github.com/EL4CTEO/blender-skills">
+        <span class="pn">SK-BL</span>
+        <span class="nm">blender-skills</span>
+        <span class="ds">Professional Blender workflows as Agent Skills: modeling, UVs, PBR, baking, rigging, animation, export and QA.</span>
+        <span class="lg">Python</span>
+        <span class="st"><b data-stars="blender-skills">3,970</b> ★</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="row" href="https://github.com/EL4CTEO/roblox-skills">
+        <span class="pn">SK-RB</span>
+        <span class="nm">roblox-skills</span>
+        <span class="ds">23 Agent Skills that keep AI-written Roblox code current, secure and correct.</span>
+        <span class="lg">Python</span>
+        <span class="st"><b data-stars="roblox-skills">169</b> ★</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="row" href="https://github.com/EL4CTEO/godot-skills">
+        <span class="pn">SK-GD</span>
+        <span class="nm">godot-skills</span>
+        <span class="ds">Godot 4.7 skills for GDScript and C#/.NET: exact API lookup, safe scene editing, compile checks.</span>
+        <span class="lg">Python</span>
+        <span class="st"><b data-stars="godot-skills">59</b> ★</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      </div>
+    </section>
+    <section class="sec">
+      <header class="sec-h"><span class="sec-n">§ 3</span><h2>MCP servers</h2><span class="sec-note">Plug into any MCP client</span></header>
+      <div class="rows">
+      <a class="row" href="https://github.com/EL4CTEO/rbx-studio-mcp">
+        <span class="pn">MC-01</span>
+        <span class="nm">rbx-studio-mcp</span>
+        <span class="ds">MCP server for Roblox Studio. 35 tools, a console panel that runs coding agents, editor-safe script edits.</span>
+        <span class="lg">Luau</span>
+        <span class="st"><b data-stars="rbx-studio-mcp">21</b> ★</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="row" href="https://github.com/EL4CTEO/roblox-devforum-mcp">
+        <span class="pn">MC-02</span>
+        <span class="nm">roblox-devforum-mcp</span>
+        <span class="ds">Gives your agent the Roblox DevForum and creator docs: known bugs, accepted answers, verified APIs.</span>
+        <span class="lg">Rust</span>
+        <span class="st"><b data-stars="roblox-devforum-mcp">13</b> ★</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="row" href="https://github.com/EL4CTEO/roblox-logics-mcp">
+        <span class="pn">MC-03</span>
+        <span class="nm">roblox-logics-mcp</span>
+        <span class="ds">Brickwise: sourced Roblox game-development logics for your AI assistant.</span>
+        <span class="lg">TypeScript</span>
+        <span class="st"><b data-stars="roblox-logics-mcp">5</b> ★</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="row" href="https://github.com/EL4CTEO/discord-mcp">
+        <span class="pn">MC-04</span>
+        <span class="nm">discord-mcp</span>
+        <span class="ds">Lets AI agents run a Discord bot: messages, threads, roles, moderation, live events, bulk operations.</span>
+        <span class="lg">Rust</span>
+        <span class="st"><b data-stars="discord-mcp">5</b> ★</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="row" href="https://github.com/EL4CTEO/x-mcp">
+        <span class="pn">MC-05</span>
+        <span class="nm">x-mcp</span>
+        <span class="ds">MCP server for X: 10 grouped tools, 69 actions for AI agents.</span>
+        <span class="lg">Rust</span>
+        <span class="st"><b data-stars="x-mcp">5</b> ★</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      </div>
+    </section>
+    <section class="sec">
+      <header class="sec-h"><span class="sec-n">§ 4</span><h2>Utilities</h2><span class="sec-note">Plugins and Windows apps</span></header>
+      <div class="rows">
+      <a class="row" href="https://github.com/EL4CTEO/opencode-goal">
+        <span class="pn">UT-01</span>
+        <span class="nm">opencode-goal</span>
+        <span class="ds">Claude Code-style /goal for OpenCode v2: set a finish line and the agent works until it's met.</span>
+        <span class="lg">TypeScript</span>
+        <span class="st"><b data-stars="opencode-goal">9</b> ★</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="row" href="https://github.com/EL4CTEO/needle">
+        <span class="pn">UT-02</span>
+        <span class="nm">needle</span>
+        <span class="ds">Instant file search for Windows. Tiny, fast, no admin, no internet.</span>
+        <span class="lg">Rust</span>
+        <span class="st"><b data-stars="needle">2</b> ★</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="row" href="https://github.com/EL4CTEO/poof">
+        <span class="pn">UT-03</span>
+        <span class="nm">poof</span>
+        <span class="ds">A fast, tiny and safe program uninstaller for Windows. Removes apps and their leftovers.</span>
+        <span class="lg">Rust</span>
+        <span class="st"><b data-stars="poof">1</b> ★</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      </div>
+    </section>
+  </main>
+
+  <div class="order">
+    <div>
+      <h2>Take what<br>you need.</h2>
+      <p>Nothing here costs anything. If a tool saves you time, sponsoring keeps the workshop open.</p>
+    </div>
+    <div class="form">
+      <dl>
+        <div><dt>Price</dt><dd>$0.00</dd></div>
+        <div><dt>License</dt><dd>MIT</dd></div>
+        <div><dt>Shipping</dt><dd>git clone</dd></div>
+        <div><dt>Returns</dt><dd>Open an issue</dd></div>
+      </dl>
+      <div class="btns">
+        <a class="btn p" href="https://github.com/sponsors/EL4CTEO">Sponsor ♥</a>
+        <a class="btn" href="https://github.com/EL4CTEO">GitHub →</a>
+        <a class="btn" href="https://www.npmjs.com/~el4cteo">npm →</a>
+      </div>
+    </div>
+  </div>
+
+  <footer><span>© <span id="yr">2026</span> EL4CTEO</span><span>Star counts update live from GitHub</span><span>Printed in HTML</span></footer>
+</div></div>
+
+<script>
+(function(){
+  var fmt=function(n){return n.toLocaleString('en-US')};
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  fetch('https://api.github.com/users/EL4CTEO/repos?per_page=100').then(function(r){return r.ok?r.json():null}).then(function(repos){
+    if(!Array.isArray(repos))return;
+    var total=0;
+    repos.forEach(function(r){
+      if(r.fork)return;
+      total+=r.stargazers_count;
+      document.querySelectorAll('[data-stars="'+r.name+'"]').forEach(function(el){el.textContent=fmt(r.stargazers_count)});
+    });
+    if(total)document.getElementById('t-stars').textContent=fmt(total);
+  }).catch(function(){});
+  fetch('https://api.github.com/users/EL4CTEO').then(function(r){return r.ok?r.json():null}).then(function(u){
+    if(u&&u.followers)document.getElementById('t-foll').textContent=fmt(u.followers);
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>
