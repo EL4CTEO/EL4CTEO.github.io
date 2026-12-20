@@ -1,9 +1,12 @@
 *{box-sizing:border-box}
 :root{color-scheme:dark;--cyan:#99f5ff;--pad:7.5vw;--edge:rgba(143,226,255,.32);--beam:linear-gradient(90deg,transparent,#d1ffff 14%,#62c6ff99 63%,transparent);font:16px "Segoe UI",system-ui,sans-serif;background:#020b1a;color:#f2fbff}
 body{margin:0;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;isolation:isolate}
-.scene{position:fixed;inset:0;pointer-events:none;z-index:-1;background:#041127 url(sky.png) center/100% 100% no-repeat;overflow:hidden}
+.scene{position:fixed;inset:0;pointer-events:none;z-index:-1;background:#041127 url(night.webp) center/cover no-repeat;overflow:hidden}
+.scene:before{content:'';position:absolute;inset:0;background:linear-gradient(#010b21c9,transparent 19%),linear-gradient(90deg,#010c2230,transparent 48%)}
 .stage,.stage canvas{position:absolute;inset:0;width:100%;height:100%}
-.stage{filter:hue-rotate(var(--hue,0deg));transition:filter .72s;opacity:.63;background:radial-gradient(ellipse at 74% 44%,#0773a340,transparent 58%)}
+.stage{filter:hue-rotate(var(--hue,0deg));transition:filter .85s;opacity:.86;background:radial-gradient(ellipse at 74% 44%,#07669457,transparent 58%)}
+.stage:before{content:'';position:absolute;inset:-10%;background:radial-gradient(ellipse 29% 15% at 75% 22%,#22cfff40,transparent),radial-gradient(ellipse 44% 17% at 44% 78%,#007bda4a,transparent);animation:tide 12s ease-in-out infinite alternate}
+@keyframes tide{from{transform:translate(-5%,3%) rotate(-7deg);opacity:.5}to{transform:translate(6%,-5%) rotate(5deg);opacity:1}}
 a,button,input{color:inherit;font:inherit;text-decoration:none}
 button{border:0;padding:0;background:none;cursor:pointer}
 a,button{transition:color .18s,text-shadow .18s}
@@ -29,7 +32,7 @@ h1{margin-bottom:clamp(16px,3.5vh,48px)}
 @keyframes enter{from{translate:-6px;opacity:.5}}
 #all{margin:clamp(9px,1.7vh,25px) 0 0 .45vw;padding:.55em 0;gap:.7em;color:var(--cyan);font-size:clamp(15px,1.2vw,24px)}
 #all span{font-size:.84em;color:#adc9e2}
-footer{padding:clamp(22px,4.4vh,58px) var(--pad);gap:4vw;position:relative;background:linear-gradient(#02112450,#02091888)}
+footer{padding:clamp(22px,4.4vh,58px) var(--pad);gap:4vw;position:relative;background:linear-gradient(#02112494,#020918ba)}
 footer:before{content:'';position:absolute;inset:0 0 auto;height:1px;background:var(--beam)}
 footer:after{content:'';position:absolute;top:-3px;left:0;width:36vw;height:7px;background:radial-gradient(ellipse,#adffffb5,transparent 66%)}
 dialog{overscroll-behavior:contain;background:linear-gradient(125deg,#0b3152fa,#031125fa);color:inherit;border:1px solid var(--edge);padding:clamp(22px,4vw,48px);width:min(92vw,650px);max-height:88svh;box-shadow:0 18px 90px #0008}
@@ -50,7 +53,7 @@ input{display:block;width:100%;border:1px solid var(--edge);background:#0011258c
 #results button:focus-visible{outline-offset:-2px}
 #results small{color:#aac9df;text-align:right}
 @media(min-aspect-ratio:2/1){.scene{background-size:cover;background-position:center 45%}}
-@media(max-aspect-ratio:5/4){.scene{background-size:cover;background-position:64% 38%;mask-image:linear-gradient(transparent,black 13%,black 78%,transparent)}}
+@media(max-aspect-ratio:5/4){.scene{background-size:100% 100%;background-position:center;mask-image:linear-gradient(transparent,black 13%,black 78%,transparent)}}
 @media(max-width:850px){.identity small{display:none}}
 @media(max-width:680px){
   :root{--pad:6vw}
@@ -60,7 +63,7 @@ input{display:block;width:100%;border:1px solid var(--edge);background:#0011258c
   nav{font-size:14px;gap:16px}
   #about{display:none}
   #projects button{touch-action:manipulation}
-  .scene{background-size:cover;background-position:59% 34%;mask-image:linear-gradient(transparent,black 17%,black 65%,transparent 86%)}
+  .scene{background-size:cover;background-position:63% 34%;mask-image:linear-gradient(transparent,black 17%,black 65%,transparent 86%)}
   .scene:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#021022ec 0%,#021022ad 42%,transparent 85%)}
   main{padding-block:26px 18px}
   h1{font-size:44px;margin-bottom:20px}
@@ -152,7 +155,7 @@ kbd:last-child{margin-left:1.4em}
   #all{margin-top:4px}
   h1{font-size:35px;margin-bottom:12px}
   footer{padding-block:18px}
-  .scene:after{background:linear-gradient(90deg,#02102290,transparent)}
+  .scene:after{background:linear-gradient(90deg,#021022bb,transparent 88%)}
 }
 @media(max-width:360px){.meta{font-size:12px}}
 
@@ -162,7 +165,7 @@ kbd:last-child{margin-left:1.4em}
   .identity small{display:block;font-size:12px;margin:0}
 }
 @media(max-width:365px){.identity{column-gap:5px}}
-#details{background:linear-gradient(100deg,#00102b70,#00102b33 70%,transparent)}
+#details{background:linear-gradient(100deg,#00102bc4,#00102b83 76%,transparent)}
 
 body:has(dialog[open]){overflow:hidden}
 #contact{width:min(92vw,540px)}
