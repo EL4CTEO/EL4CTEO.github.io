@@ -8,7 +8,7 @@ if (!token) { console.error('GITHUB_TOKEN is missing'); process.exit(1); }
 
 const query = `query($login: String!) { user(login: $login) {
   createdAt followers { totalCount } following { totalCount }
-  repositories(ownerAffiliations: OWNER, privacy: PUBLIC, first: 100) { totalCount nodes { stargazerCount forkCount isFork primaryLanguage { name } } }
+  repositories(ownerAffiliations: OWNER, privacy: PUBLIC, first: 100) { totalCount nodes { name licenseInfo { spdxId } stargazerCount forkCount isFork primaryLanguage { name } } }
   pullRequests { totalCount } issues { totalCount }
   contributionsCollection {
     totalCommitContributions totalPullRequestContributions totalIssueContributions
@@ -48,6 +48,8 @@ const out = {
   followers: u.followers.totalCount,
   following: u.following.totalCount,
   publicRepos: u.repositories.totalCount,
+  projectInfo: Object.fromEntries(own.map(r => [r.name, { forks: r.forkCount, license: r.licenseInfo?.spdxId }])),
+  projectStars: Object.fromEntries(own.map(r => [r.name, r.stargazerCount])),
   stars: own.reduce((s, r) => s + r.stargazerCount, 0),
   forks: own.reduce((s, r) => s + r.forkCount, 0),
   prs: u.pullRequests.totalCount,
