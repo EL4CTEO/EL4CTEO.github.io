@@ -3,146 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EL4CTEO, tools for AI agents</title>
-<meta name="description" content="I build open-source tools for AI agents and test whether they really help: fast-anything, blender-skills, rust-blender-mcp and more.">
-<meta name="theme-color" content="#ccebf8">
+<title>EL4CTEO</title>
+<meta name="description" content="I build tools for AI agents and measure whether they help: fast-anything, blender-skills, rust-blender-mcp and more.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0e13" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
-<meta property="og:title" content="EL4CTEO, tools for AI agents">
-<meta property="og:description" content="Open-source tools for AI agents, tested in the open.">
+<meta property="og:title" content="EL4CTEO">
+<meta property="og:description" content="I build tools for AI agents and measure whether they help.">
 <meta property="og:url" content="https://el4cteo.github.io/">
-<meta property="og:image" content="https://el4cteo.github.io/img/share.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://el4cteo.github.io/avatar.jpg">
+<meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://el4cteo.github.io/">
 <link rel="icon" href="avatar.jpg">
-<link rel="preload" href="fonts/manrope-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=11">
-<script src="site.js?v=11" defer></script>
+<link rel="stylesheet" href="style.css?v=21">
+<script src="site.js?v=21" defer></script>
 </head>
 <body>
-<a class="skip" href="#projects">Skip to the projects</a>
+<header>
+  <img src="avatar.jpg" alt="" width="44" height="44">
+  <h1>EL4CTEO</h1>
+  <nav><a href="https://github.com/EL4CTEO">GitHub</a><a href="https://x.com/EL4CTEO">X</a><a href="https://github.com/sponsors/EL4CTEO">Sponsor</a></nav>
+</header>
 
-<div class="hero">
-  <header>
-    <a class="name" href="#top" id="top">EL4CTEO</a>
-    <nav>
-      <a href="#projects">Projects</a>
-      <a href="#more">All tools</a>
-      <a href="#contact">Contact</a>
-      <a class="gh" href="https://github.com/EL4CTEO">GitHub</a>
-    </nav>
-  </header>
-  <div class="say">
-    <h1>I build tools for AI agents, and I measure what they change.</h1>
-    <p><b><span id="stars">18,000</span> stars</b> on GitHub so far.</p>
-    <p class="go"><a class="button" href="#contact">Work with me</a><a class="button plain" href="#projects">See the projects</a></p>
-  </div>
-  <div class="shot"><img src="img/order.svg" width="1200" height="1000" fetchpriority="high" alt=""></div>
-  <nav class="four" aria-label="Main projects">
-    <a href="#fast-anything"><b>fast-anything</b><span>Finds what is slow</span></a>
-    <a href="#blender-skills"><b>blender-skills</b><span>Teaches agents 3D</span></a>
-    <a href="#rust-blender-mcp"><b>rust-blender-mcp</b><span>Links agents to Blender</span></a>
-    <a href="#shrink-anything"><b>shrink-anything</b><span>Removes dead code</span></a>
-  </nav>
-</div>
+<main>
+<p>I build tools for AI agents and measure whether they help. I started out making games on Roblox, and now I make the tools I wanted back then.</p>
 
-<main id="projects">
+<h2>Projects</h2>
+<ul class="main">
+  <li>
+    <a href="https://github.com/EL4CTEO/fast-anything">fast-anything</a><b><span data-star="fast-anything">8,164</span> stars</b>
+    <p>Finds slow code, tries a fix in a private copy and proves the time saved.</p>
+    <p class="fact">Numeric enums in Zod: 676.5 ms before, 396.1 ms after. <a href="https://github.com/EL4CTEO/fast-anything/blob/main/docs/benchmarks.md">Timings</a></p>
+  </li>
+  <li>
+    <a href="https://github.com/EL4CTEO/blender-skills">blender-skills</a><b><span data-star="blender-skills">7,068</span> stars</b>
+    <p>Teaches coding agents to work in Blender and check their own results.</p>
+    <p class="fact">28 skills and 45 tools. <a href="https://el4cteo.github.io/blender-skills/comparison/">With and without them</a></p>
+  </li>
+  <li>
+    <a href="https://github.com/EL4CTEO/rust-blender-mcp">rust-blender-mcp</a><b><span data-star="rust-blender-mcp">1,691</span> stars</b>
+    <p>Connects an agent to a running Blender. Every change can be undone in one step.</p>
+    <p class="fact">One line of Python: 1.3 ms, against 53 ms with a Python server. <a href="https://github.com/EL4CTEO/rust-blender-mcp#speed">Measurements</a></p>
+  </li>
+  <li>
+    <a href="https://github.com/EL4CTEO/shrink-anything">shrink-anything</a><b><span data-star="shrink-anything">648</span> stars</b>
+    <p>Deletes code nothing uses, and keeps a cut only if your tests still pass.</p>
+    <p class="fact">The TypeScript example: 106 lines before, 58 after. <a href="https://github.com/EL4CTEO/shrink-anything#results">Examples</a></p>
+  </li>
+</ul>
 
-<section class="project" id="fast-anything">
-  <div class="words">
-    <h2>fast-anything</h2>
-    <p>Give it a command that feels slow. It finds the reason, tries a fix in a private copy and shows the time saved. If the gain could be chance, it says so.</p>
-    <p class="facts"><span><b data-star="fast-anything">8,164</b> stars</span><span>Rust</span><span>CLI and MCP server</span></p>
-    <div class="cmd"><code>npm i -g @el4cteo/fast-anything</code><button>Copy</button></div>
-    <p class="links"><a href="https://github.com/EL4CTEO/fast-anything">Code</a><a href="https://fastanything.com/">Website</a><a href="https://www.youtube.com/watch?v=CsTjmsACj7M">Video by Better Stack</a></p>
-  </div>
-  <figure class="proof black">
-    <p class="big">1.71× faster</p>
-    <div class="bars">
-      <div><span>Before</span><i style="--w:100%"></i><b>676.5 ms</b></div>
-      <div><span>After</span><i style="--w:58.6%"></i><b>396.1 ms</b></div>
-    </div>
-    <figcaption>Numeric enums in Zod 4.6.7, on Windows x64. <a href="https://github.com/EL4CTEO/fast-anything/blob/main/docs/benchmarks.md">All timings and how to repeat them</a></figcaption>
-  </figure>
-</section>
+<h2>Smaller things <small>stars</small></h2>
+<ul class="small">
+  <li><a href="https://github.com/EL4CTEO/roblox-skills">roblox-skills</a><span>Current, secure Roblox code from agents</span><b data-star="roblox-skills">267</b></li>
+  <li><a href="https://github.com/EL4CTEO/godot-skills">godot-skills</a><span>Godot 4.8 for coding agents</span><b data-star="godot-skills">98</b></li>
+  <li><a href="https://github.com/EL4CTEO/anything-anything">anything-anything</a><span>Describe a tool, your agent builds it</span><b data-star="anything-anything">38</b></li>
+  <li><a href="https://github.com/EL4CTEO/rbx-studio-mcp">rbx-studio-mcp</a><span>An agent inside Roblox Studio</span><b data-star="rbx-studio-mcp">30</b></li>
+  <li><a href="https://github.com/EL4CTEO/greenci">greenci</a><span>GitHub Actions on your own machine</span><b data-star="greenci">23</b></li>
+  <li><a href="https://github.com/EL4CTEO/roblox-devforum-mcp">roblox-devforum-mcp</a><span>DevForum answers for agents</span><b data-star="roblox-devforum-mcp">16</b></li>
+  <li><a href="https://github.com/EL4CTEO/opencode-goal">opencode-goal</a><span>A finish line for OpenCode</span><b data-star="opencode-goal">9</b></li>
+  <li><a href="https://github.com/EL4CTEO/roblox-logics-mcp">roblox-logics-mcp</a><span>Game mechanics, with sources</span><b data-star="roblox-logics-mcp">7</b></li>
+  <li><a href="https://github.com/EL4CTEO/discord-mcp">discord-mcp</a><span>An agent that runs a Discord bot</span><b data-star="discord-mcp">6</b></li>
+  <li><a href="https://github.com/EL4CTEO/x-mcp">x-mcp</a><span>Connects an agent to X</span><b data-star="x-mcp">5</b></li>
+  <li><a href="https://github.com/EL4CTEO/needle">needle</a><span>Instant file search for Windows</span><b data-star="needle">2</b></li>
+  <li><a href="https://github.com/EL4CTEO/poof">poof</a><span>A clean uninstaller for Windows</span><b data-star="poof">2</b></li>
+</ul>
 
-<section class="project flip" id="blender-skills">
-  <div class="words">
-    <h2>blender-skills</h2>
-    <p>28 skills and 45 tools that teach coding agents to model, light, rig, animate and export in Blender, and to check their own work.</p>
-    <p class="facts"><span><b data-star="blender-skills">7,068</b> stars</span><span>Python</span><span>Agent skills</span></p>
-    <p class="links"><a href="https://github.com/EL4CTEO/blender-skills">Code</a><a href="https://el4cteo.github.io/blender-skills/comparison/">With and without the skills</a></p>
-  </div>
-  <figure class="picture">
-    <img src="img/lamp.webp" width="1440" height="960" loading="lazy" alt="A red desk lamp lighting a sheet of paper on a dark table">
-    <figcaption>Made by Claude Sonnet 5.5 from one request, with no corrections.</figcaption>
-  </figure>
-</section>
-
-<section class="project" id="rust-blender-mcp">
-  <div class="words">
-    <h2>rust-blender-mcp</h2>
-    <p>The link between an agent and a running Blender. Each change is one undo step, and a change that fails is rolled back.</p>
-    <p class="facts"><span><b data-star="rust-blender-mcp">1,691</b> stars</span><span>Rust</span><span>MCP server</span></p>
-    <div class="cmd"><code>npm i -g @el4cteo/rust-blender-mcp</code><button>Copy</button></div>
-    <p class="links"><a href="https://github.com/EL4CTEO/rust-blender-mcp">Code</a></p>
-  </div>
-  <figure class="proof steel">
-    <p class="big">53&nbsp;ms, now 1.3&nbsp;ms</p>
-    <div class="bars">
-      <div><span>Python server</span><i style="--w:100%"></i><b>53 ms</b></div>
-      <div><span>This one</span><i style="--w:2.5%"></i><b>1.3 ms</b></div>
-    </div>
-    <figcaption>One line of Python in Blender 5.3, against mcp-for-blender 2.4.1. <a href="https://github.com/EL4CTEO/rust-blender-mcp#speed">All measurements</a></figcaption>
-  </figure>
-</section>
-
-<section class="project flip" id="shrink-anything">
-  <div class="words">
-    <h2>shrink-anything</h2>
-    <p>Deletes code, files and packages that nothing uses, then runs your own tests. What passes stays out. What breaks is put back.</p>
-    <p class="facts"><span><b data-star="shrink-anything">648</b> stars</span><span>Rust</span><span>CLI</span></p>
-    <div class="cmd"><code>npm i -g @el4cteo/shrink-anything</code><button>Copy</button></div>
-    <p class="links"><a href="https://github.com/EL4CTEO/shrink-anything">Code</a></p>
-  </div>
-  <figure class="proof steel">
-    <p class="big">106 lines, now 58</p>
-    <div class="lines" id="lines" role="img" aria-label="106 lines of code, of which 48 are removed"></div>
-    <figcaption>The TypeScript example in the project, with dead code planted in it. <a href="https://github.com/EL4CTEO/shrink-anything#results">All examples</a></figcaption>
-  </figure>
-</section>
+<h2>Contact</h2>
+<p>Building something with AI agents? I can build the tools they need, make slow code faster, or measure whether your agent got better.</p>
+<p class="mail"><a href="mailto:el4cteoreal@gmail.com">el4cteoreal@gmail.com</a><button type="button">Copy</button></p>
 </main>
 
-<section class="more" id="more">
-  <h2>Smaller tools</h2>
-  <ul>
-    <li><a href="https://github.com/EL4CTEO/roblox-skills">roblox-skills</a><p>Keeps AI-written Roblox code current and secure.</p><b data-star="roblox-skills">267</b></li>
-    <li><a href="https://github.com/EL4CTEO/godot-skills">godot-skills</a><p>Exact Godot 4.8 API lookup and safe scene edits.</p><b data-star="godot-skills">98</b></li>
-    <li><a href="https://github.com/EL4CTEO/anything-anything">anything-anything</a><p>Describe a tool in one line and your agent builds it.</p><b data-star="anything-anything">38</b></li>
-    <li><a href="https://github.com/EL4CTEO/rbx-studio-mcp">rbx-studio-mcp</a><p>Runs an agent inside Roblox Studio.</p><b data-star="rbx-studio-mcp">30</b></li>
-    <li><a href="https://github.com/EL4CTEO/greenci">greenci</a><p>GitHub Actions on your machine, from the step that broke.</p><b data-star="greenci">23</b></li>
-    <li><a href="https://github.com/EL4CTEO/roblox-devforum-mcp">roblox-devforum-mcp</a><p>Reads accepted DevForum answers before writing Luau.</p><b data-star="roblox-devforum-mcp">16</b></li>
-    <li><a href="https://github.com/EL4CTEO/opencode-goal">opencode-goal</a><p>A finish line for agents in OpenCode.</p><b data-star="opencode-goal">9</b></li>
-    <li><a href="https://github.com/EL4CTEO/roblox-logics-mcp">roblox-logics-mcp</a><p>Game mechanics for Roblox, with sources.</p><b data-star="roblox-logics-mcp">7</b></li>
-    <li><a href="https://github.com/EL4CTEO/discord-mcp">discord-mcp</a><p>Lets an agent run a Discord bot.</p><b data-star="discord-mcp">6</b></li>
-    <li><a href="https://github.com/EL4CTEO/x-mcp">x-mcp</a><p>Connects an agent to X.</p><b data-star="x-mcp">5</b></li>
-    <li><a href="https://github.com/EL4CTEO/needle">needle</a><p>Instant file search for Windows.</p><b data-star="needle">2</b></li>
-    <li><a href="https://github.com/EL4CTEO/poof">poof</a><p>Uninstalls Windows apps and what they leave behind.</p><b data-star="poof">2</b></li>
-  </ul>
-</section>
-
-<section class="contact" id="contact">
-  <div>
-    <h2>Building something with AI agents?</h2>
-    <p>I can build the tools they need, connect them to your software, make slow code faster, or measure whether your agent got better.</p>
-    <p class="mail"><a href="mailto:el4cteoreal@gmail.com">el4cteoreal@gmail.com</a><button data-copy="el4cteoreal@gmail.com">Copy</button></p>
-    <p class="links"><a href="https://x.com/EL4CTEO">X</a><a href="https://github.com/EL4CTEO">GitHub</a><a href="https://github.com/sponsors/EL4CTEO">Sponsor</a></p>
-  </div>
-  <div class="me">
-    <p>I used to build games on Roblox. Now I make the tools I wanted back then.</p>
-    <div id="year" role="img" aria-label="Contributions on GitHub in the last year"></div>
-    <p id="total">Every square is a day on GitHub.</p>
-  </div>
-</section>
+<footer><div id="year" role="img" aria-label="Contributions on GitHub in the last year"></div><p id="total">&nbsp;</p></footer>
 </body>
 </html>
