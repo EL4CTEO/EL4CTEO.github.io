@@ -4,6 +4,4 @@ Source for [el4cteo.github.io](https://el4cteo.github.io). GitHub Pages serves t
 
 Run `python -m http.server 8000 --bind 127.0.0.1` from this directory for a local preview.
 
-The projects and their texts are in `index.html`. Numbers marked with `data-star` are filled in from `data.json`, which the daily workflow in `.github/workflows/stats.yml` refreshes with `scripts/update-stats.mjs`.
-
-
+Edit the project list in `portfolio.js`. The first six entries appear on the home screen. The daily workflow in `.github/workflows/stats.yml` runs `scripts/update-stats.mjs` to refresh activity, stars, forks and licenses in `data.json`.
